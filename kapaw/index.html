@@ -6,14 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <title>카파우: 동물 퍼즐 대전 | 사전등록</title>
-    <meta name="description" content="동물 친구들과 펼치는 3:3 실시간 퍼즐 대전, 카파우. 11월 26일 출시, 사전등록 진행 중.">
+    <title>카파우: 동물 퍼즐 대전</title>
+    <meta name="description" content="동물 친구들과 펼치는 3:3 실시간 퍼즐 대전, 카파우. Google Play · App Store 출시.">
     <link rel="icon" href="img/icon.png">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="카파우">
     <meta property="og:title" content="카파우: 동물 퍼즐 대전">
-    <meta property="og:description" content="동물 친구들과 펼치는 3:3 실시간 퍼즐 대전. 11월 26일 출시, 사전등록 진행 중.">
+    <meta property="og:description" content="동물 친구들과 펼치는 3:3 실시간 퍼즐 대전. Google Play · App Store 출시.">
     <meta property="og:url" content="https://oneintl2025.com/kapaw/">
     <meta property="og:image" content="https://oneintl2025.com/kapaw/img/og.jpg">
     <meta property="og:image:width" content="1200">
@@ -199,6 +199,10 @@
         .launch-day b { font-family: 'Montserrat', sans-serif; font-size: 26px; color: var(--orange-deep); white-space: nowrap; flex: none; }
         .launch-day span { font-size: 15px; font-weight: 700; color: #5a3215; line-height: 1.35; text-align: left; }
         .final-box .launch-cta { display: inline-block; margin-top: 4px; }
+        /* 출시 뒤 (2026-11-26 대표 "홈페이지 고쳐"): 사전등록 번호 칸·보상 안내는 내리고 스토어 단추만 — 광고로 온 사람이 처음 보는 게 번호 칸이면 안 됨 */
+        .launched .prereg, .launched .reward-items, .launched .or-store, .launched .reward-note, .launched .set-show { display: none; }
+        .launched .reward-box .stores { margin: 6px 0 4px; }
+        .launched .reward-box .store img { height: 56px; }
 
         /* ---------- 게임 소개 ---------- */
         .about { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
@@ -353,7 +357,8 @@
                  캐릭터 5명 풀콤보 → 퍼즐 → 3:3 → 사전등록 혜택. 예전: 날짜 없는 스토어 영상 27초(media/kapaw_play.mp4) -->
             <div class="hero-stage">
             <div class="hero-video" id="trailer">
-                <video data-inline src="media/kapaw_prereg.mp4" poster="media/kapaw_prereg_poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="카파우 사전등록 영상"></video>
+                <!-- 2026-11-26 출시 뒤: 사전등록 영상('11월 26일 출시'·'사전등록 시 보석 300개' 띠가 박힘) → 날짜 없는 스토어 영상 27초 -->
+                <video data-inline src="media/kapaw_play.mp4" poster="media/kapaw_play_poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="카파우 게임 영상"></video>
                 <button class="sound-btn" type="button" data-sound><i></i><span>소리 켜기</span></button>
             </div>
             <div class="hero-inner">
@@ -639,9 +644,23 @@
 
         function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+        // 스토어로 가는 누름 기록 (2026-11-26 대표 "메타 진행해봐" — 출시 뒤에는 사전등록이 없으니 '스토어로 간 사람'을 광고가 배움).
+        //   GA4 store_click {store: play|apple, place: 누른 곳}, 메타 픽셀은 사전등록 때 학습한 'Lead'를 그대로 씀 (content_name=store_click).
+        //   한 방문에 한 번만 (여러 번 눌러도 1명)
+        var storeTracked = false;
+        function trackStore(store, place) {
+            if (window.gtag) gtag('event', 'store_click', { store: store, place: place });
+            if (storeTracked) return;
+            storeTracked = true;
+            if (window.fbq) fbq('track', 'Lead', { content_name: 'store_click', content_category: store });
+        }
+
         function storeButton(href, img, alt, note) {
             var a = el(href ? 'a' : 'div', 'store' + (href ? '' : ' soon'));
-            if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; }
+            if (href) {
+                a.href = href; a.target = '_blank'; a.rel = 'noopener';
+                a.addEventListener('click', function () { trackStore(/apple\.com/.test(href) ? 'apple' : 'play', a.closest('.final-box') ? 'final' : 'download'); });
+            }
             var i = el('img'); i.src = img; i.alt = alt; a.appendChild(i);
             if (note) a.appendChild(el('span', 'note', note));
             return a;
@@ -672,8 +691,29 @@
                 ? storeButton(CONFIG.appStoreUrl, 'img/app_store_en.svg', 'Download on the App Store')
                 : storeButton('', 'img/app_store_en.svg', 'App Store 출시 예정', launchLabel));
         });
-        document.querySelector('[data-period]').textContent = launched ? '지금 출시! 사전등록 보상은 우편함으로' : launchLabel + ' · 사전등록 진행 중';
-        if (launched) document.querySelectorAll('.or-store').forEach(function (e) { e.textContent = 'Google Play · App Store에서 지금 받으세요'; });
+        document.querySelector('[data-period]').textContent = launched ? 'Google Play · App Store 무료 다운로드' : launchLabel + ' · 사전등록 진행 중';
+        // 출시 뒤 화면 (2026-11-26): 사전등록 단추·문구 → 다운로드. 번호 칸·보상 안내는 CSS(.launched)로 숨김
+        if (launched) {
+            document.documentElement.classList.add('launched');
+            document.querySelector('.nav a[href="#reward"]').textContent = '다운로드';
+            document.querySelector('.header .cta').textContent = '다운로드';
+            document.querySelector('.hero .btn.big').textContent = '지금 다운로드';
+            document.querySelector('.sticky-cta .btn').textContent = '지금 다운로드';
+            var rHead = document.querySelector('#reward .sec-head');
+            rHead.querySelector('.tag').textContent = 'DOWNLOAD';
+            rHead.querySelector('h2').textContent = '다운로드';
+            rHead.querySelector('p').textContent = 'Google Play · App Store에서 무료로 받을 수 있습니다.';
+            var fin = document.querySelector('.final-box');
+            fin.querySelector('h2').textContent = '지금 다운로드';
+            fin.querySelector('p').textContent = 'Google Play · App Store 무료 다운로드';
+        }
+        // 폰이면 그 폰의 스토어로 바로, PC면 스토어 단추 칸으로 (kapaw/go/go.js와 같은 판별)
+        function deviceStore() {
+            var ua = navigator.userAgent;
+            if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return CONFIG.appStoreUrl ? 'apple' : '';
+            if (/Android/.test(ua)) return 'play';
+            return '';
+        }
 
         // 휴대폰 번호 사전등록
         (function () {
@@ -796,7 +836,7 @@
         //   3) 번호 칸이 화면에 보이는 동안 아래 고정 단추는 숨김 (가리지 않게)
         var joinForm = document.querySelector('[data-prereg]');
         var rewardSec = document.getElementById('reward');
-        if (/(^|&)utm_medium=paid(&|$)/.test(UTM)) {
+        if (!launched && /(^|&)utm_medium=paid(&|$)/.test(UTM)) {
             var hero = document.getElementById('top');
             hero.parentNode.insertBefore(rewardSec, hero);
             var box = rewardSec.querySelector('.reward-box');
@@ -808,6 +848,21 @@
         document.querySelectorAll('a[href="#reward"]').forEach(function (a) {
             a.addEventListener('click', function (ev) {
                 ev.preventDefault();
+                if (launched) {
+                    // 출시 뒤 '다운로드' 단추: 폰은 바로 스토어로 (기록이 나갈 틈 0.3초), PC는 스토어 단추 칸으로
+                    var place = a.closest('.hero') ? 'hero' : a.closest('.sticky-cta') ? 'sticky' : a.closest('.nav') ? 'menu' : 'header';
+                    var s = deviceStore();
+                    if (s) {
+                        trackStore(s, place);
+                        var to = s === 'apple' ? CONFIG.appStoreUrl : playLink();
+                        setTimeout(function () { location.href = to; }, 300);
+                        return;
+                    }
+                    if (window.gtag) gtag('event', 'download_cta_click', { place: place });
+                    rewardSec.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
+                    rewardSec.querySelector('.stores').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
                 step('prereg_cta_click');
                 rewardSec.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
                 joinForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -823,7 +878,7 @@
         var stickyCta = document.querySelector('.sticky-cta');
         new IntersectionObserver(function (es) {
             es.forEach(function (e) { stickyCta.style.visibility = e.isIntersecting ? 'hidden' : ''; });
-        }, { threshold: 0.2 }).observe(joinForm);
+        }, { threshold: 0.2 }).observe(launched ? rewardSec.querySelector('.stores') : joinForm);
 
         // 나타나며 올라오기
         var rv = new IntersectionObserver(function (es) {
