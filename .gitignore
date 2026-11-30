@@ -335,3 +335,6 @@ id_dsa
 
 # Visual Studio 작업 파일 (PC 경로가 들어 있음)
 .vs/
+
+# 사내 문서·전자결재 자료 (공개 저장소·GitHub Pages에 올리지 않음)
+/ONE_gw/
