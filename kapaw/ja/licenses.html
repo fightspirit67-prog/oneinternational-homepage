@@ -1,0 +1,404 @@
+<!-- 日本語版 草案 (2026-12-02作成、韓国語版 kapaw/licenses.html と同じ内容): 未公開 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="カパウ(KaPaw) オープンソースライセンス">
+    <title>カパウ オープンソースライセンス - ONE International Inc.</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    
+    <style>
+        /* Remove splash screen overflow lock for this page */
+        body {
+            overflow: auto !important;
+        }
+        
+        .terms-page {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+        }
+        
+        .terms-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .terms-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .terms-header .updated {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .terms-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            line-height: 1.8;
+        }
+        
+        .terms-content h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .terms-content h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .terms-content p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .terms-content ul, .terms-content ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        .terms-content li {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        
+        .terms-content strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .highlight-box {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        
+
+        /* 日本語版: 日本語フォントを優先 */
+        body, .terms-content, .terms-header {
+            font-family: 'Noto Sans JP', 'Noto Sans KR', sans-serif;
+        }
+
+        .terms-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .terms-content th, .terms-content td {
+            border: 1px solid #ddd;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            color: var(--text-light);
+        }
+
+        .terms-content th {
+            width: 30%;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .terms-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="../../index.html">
+                        <img src="../../images/logo.png" alt="ONE INTERNATIONAL Logo">
+                    </a>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../../index.html#home" class="nav-link">ホーム</a></li>
+                    <li><a href="../../index.html#about" class="nav-link">会社紹介</a></li>
+                    <li><a href="../../index.html#services" class="nav-link">事業分野</a></li>
+                    <li><a href="../../index.html#portfolio" class="nav-link">ポートフォリオ</a></li>
+                    <li><a href="../../index.html#contact" class="nav-link">お問い合わせ</a></li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Terms Content -->
+    <section class="terms-page">
+        <div class="container">
+            <a href="../../index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> ホームに戻る
+            </a>
+
+            <div class="terms-header">
+                <h1>カパウ オープンソースライセンス</h1>
+                <p class="updated">カパウ(KaPaw) ・ 施行日：2026年12月11日</p>
+            </div>
+
+            <div class="terms-content">
+                <p>カパウで使用しているオープンソースの構成要素とライセンスです。</p>
+
+                <h2>Apache License 2.0</h2>
+                <p>Firebase Unity SDK・Android・iOS ライブラリ、Google Mobile Ads Unity プラグインと User Messaging Platform、Google Play Core・Review、AndroidX、Kotlin 標準ライブラリ、kotlinx.coroutines、gRPC、OkHttp、Okio、Guava、Gson、javax.inject、Abseil、GoogleUtilities、GTMSessionFetcher、PromisesObjC などは、<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a> に基づいて提供されています。著作権は各著作者（Google LLC、The Android Open Source Project、JetBrains s.r.o.、Square, Inc.、The gRPC Authors など）に帰属します。</p>
+
+                <h2>MiniJSON</h2>
+                <p>Firebase Unity SDK に含まれています</p>
+                <pre style="white-space:pre-wrap;font-size:13px;line-height:1.5;background:#f6f6f6;padding:12px;border-radius:6px;overflow-x:auto">Copyright (c) 2013 Calvin Rien
+Based on the JSON parser by Patrick van Bergen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</pre>
+
+                <h2>Checker Framework qualifiers (checker-qual)</h2>
+                <p>Android ライブラリに含まれています</p>
+                <pre style="white-space:pre-wrap;font-size:13px;line-height:1.5;background:#f6f6f6;padding:12px;border-radius:6px;overflow-x:auto">Copyright 2004-present by the Checker Framework developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</pre>
+
+                <h2>Protocol Buffers (protobuf-javalite)</h2>
+                <p>Android ライブラリに含まれています</p>
+                <pre style="white-space:pre-wrap;font-size:13px;line-height:1.5;background:#f6f6f6;padding:12px;border-radius:6px;overflow-x:auto">Copyright 2008 Google Inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+    * Neither the name of the copyright holder nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+&quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
+
+                <h2>LevelDB</h2>
+                <p>Firebase iOS SDK（Firestore）に含まれています</p>
+                <pre style="white-space:pre-wrap;font-size:13px;line-height:1.5;background:#f6f6f6;padding:12px;border-radius:6px;overflow-x:auto">Copyright (c) 2011 The LevelDB Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+    * Neither the name of the copyright holder nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+&quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
+
+                <h2>nanopb</h2>
+                <p>Firebase iOS SDK に含まれています</p>
+                <pre style="white-space:pre-wrap;font-size:13px;line-height:1.5;background:#f6f6f6;padding:12px;border-radius:6px;overflow-x:auto">Copyright (c) 2011 Petteri Aimonen &lt;jpa at nanopb.mail.kapsi.fi&gt;
+
+This software is provided &#x27;as-is&#x27;, without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.</pre>
+
+                <h2>BoringSSL</h2>
+                <p>Firebase iOS SDK（gRPC）に含まれています。OpenSSL License、SSLeay License、ISC License に基づいて提供されています。全文： <a href="https://boringssl.googlesource.com/boringssl/+/HEAD/LICENSE" target="_blank" rel="noopener">BoringSSL LICENSE</a></p>
+                <pre style="white-space:pre-wrap;font-size:13px;line-height:1.5;background:#f6f6f6;padding:12px;border-radius:6px;overflow-x:auto">This product includes software developed by the OpenSSL Project
+for use in the OpenSSL Toolkit. (http://www.openssl.org/)
+This product includes cryptographic software written by Eric Young (eay@cryptsoft.com).
+
+Copyright (c) 1998-2011 The OpenSSL Project. All rights reserved.
+Copyright (C) 1995-1998 Eric Young (eay@cryptsoft.com). All rights reserved.
+Copyright (c) 2015, Google Inc.</pre>
+
+                <h2>フォント</h2>
+                <p>Mochiy Pop One（Copyright 2020 The Mochiypop Project Authors ― 日本語表示のフォント）、Jua（Copyright 2018 The Jua Project Authors）、Liberation Sans（Copyright 2012 Red Hat, Inc.）は、 <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a> に基づいて使用しています。</p>
+
+                <div class="highlight-box">
+                    <p><strong>お問い合わせ</strong></p>
+                    <p>
+                        <strong>ONE International Inc.</strong>（カパウ カスタマーサポート）<br>
+                        メール：admin@oneintl2025.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ONE International Inc.</h3>
+                    <p>IPコンテンツと実体経済をつなぐ総合事業</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>リンク</h4>
+                    <ul>
+                        <li><a href="../../index.html">ホーム</a></li>
+                        <li><a href="terms.html">カパウ 利用規約</a></li>
+                        <li><a href="privacy.html">カパウ プライバシーポリシー</a></li>
+                        <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+                        <li><a href="delete.html">アカウント削除のご案内</a></li>
+                        <li><a href="licenses.html">オープンソースライセンス</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ONE International Inc. All rights reserved.</p>
+                <p>大韓民国（韓国語商号：주식회사 원인터네셔널） | お問い合わせ：admin@oneintl2025.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Scroll to Top
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
