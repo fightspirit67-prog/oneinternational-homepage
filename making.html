@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개발 과정 | 주식회사 원인터네셔널</title>
+<meta name="description" content="원인터네셔널이 만든 작품의 개발 과정. 첫 게임 카파우는 개발을 시작한 지 약 두 달 반 만에 출시했습니다.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261207v">
+<link rel="stylesheet" href="css/sub.css?v=20261207v">
+</head>
+<body>
+<header id="gnb">
+  <div class="inner bar">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="원인터네셔널"><b>(주)원인터네셔널<small class="en">ONE International Inc.</small></b></a>
+    <ul class="menu"><li><a href="about.html">회사소개</a><ul class="sub"><li><a href="about.html#ceo">CEO 인사말</a></li><li><a href="about.html#overview">기업 개요</a></li><li><a href="vision.html">비전</a></li><li><a href="about.html#history">연혁</a></li><li><a href="about.html#ci">CI</a></li><li><a href="about.html#location">오시는 길</a></li></ul></li><li><a href="business.html">사업영역</a><ul class="sub"><li><a href="business.html#ip-game">IP·게임</a></li><li><a href="business.html#goods">상품·라이선싱</a></li><li><a href="business.html#trade">유통·무역</a></li></ul></li><li><a href="ip.html">IP</a><ul class="sub"><li><a href="ip.html#kapaw">카파우</a></li><li><a href="ip.html#characters">캐릭터</a></li><li><a href="ip.html#modes">게임 모드</a></li><li><a href="kapaw/">다운로드 ↗</a></li></ul></li><li><a href="news.html">소식</a><ul class="sub"><li><a href="news.html">전체 소식</a></li><li><a href="news.html?cat=회사">회사 소식</a></li><li><a href="news.html?cat=IP">IP 소식</a></li><li><a href="news.html?cat=공지">공지사항</a></li></ul></li><li><a href="contact.html">고객지원</a><ul class="sub"><li><a href="contact.html">문의하기</a></li><li><a href="contact.html?type=협업 제안">협업 제안</a></li><li><a href="faq.html">자주 묻는 질문</a></li></ul></li></ul>
+    <div class="util">
+      <span class="lang en"><b>KR</b> / <a href="#" class="lang-en">EN</a></span>
+      <button class="btn-all" aria-label="전체 메뉴"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div id="allmenu" aria-label="전체 메뉴">
+  <div class="inner top"><b>전체 메뉴</b><button class="btn-close" aria-label="닫기">×</button></div>
+  <div class="inner map"><div><h4><a href="about.html">회사소개</a></h4><ul><li><a href="about.html#ceo">CEO 인사말</a></li><li><a href="about.html#overview">기업 개요</a></li><li><a href="vision.html">비전</a></li><li><a href="about.html#history">연혁</a></li><li><a href="about.html#ci">CI</a></li><li><a href="about.html#location">오시는 길</a></li></ul></div><div><h4><a href="business.html">사업영역</a></h4><ul><li><a href="business.html#ip-game">IP·게임</a></li><li><a href="business.html#goods">상품·라이선싱</a></li><li><a href="business.html#trade">유통·무역</a></li></ul></div><div><h4><a href="ip.html">IP</a></h4><ul><li><a href="ip.html#kapaw">카파우</a></li><li><a href="ip.html#characters">캐릭터</a></li><li><a href="ip.html#modes">게임 모드</a></li><li><a href="kapaw/">다운로드 ↗</a></li></ul></div><div><h4><a href="news.html">소식</a></h4><ul><li><a href="news.html">전체 소식</a></li><li><a href="news.html?cat=회사">회사 소식</a></li><li><a href="news.html?cat=IP">IP 소식</a></li><li><a href="news.html?cat=공지">공지사항</a></li></ul></div><div><h4><a href="contact.html">고객지원</a></h4><ul><li><a href="contact.html">문의하기</a></li><li><a href="contact.html?type=협업 제안">협업 제안</a></li><li><a href="faq.html">자주 묻는 질문</a></li></ul></div></div>
+</div>
+
+<section class="sub-visual"><div class="bg"></div>
+  <div class="inner"><div class="crumb"><a href="index.html">홈</a><i>›</i>개발 과정</div><div class="label en">MAKING</div><h1>개발 과정</h1><p>원인터네셔널이 만든 작품을 어떻게 만들었는지 기록합니다.</p></div>
+</section><nav class="lnb" data-panes><div class="inner"><a href="#kapaw" class="on">카파우</a><a href="#pawventure">PAWVENTURE</a><a href="#zelod">ZELOD</a></div></nav>
+<!-- 작품마다 section 하나: 다음 게임·애니가 나오면 아래 카파우 칸을 복사해 id와 내용만 바꾸고 위 lnb에 링크를 하나 더함 -->
+<section class="page-sec" id="kapaw"><div class="inner">
+  <div class="h-tit reveal"><div class="label en">KAPAW</div><h2>카파우 개발 과정</h2><p>3대3 실시간 동물 퍼즐 대전 게임입니다.</p><p>사람이 무엇을 만들지 정하고 AI로 빠르게 만들어 약 두 달 반 만에 출시했습니다.</p></div>
+  <div class="keys reveal">
+    <div><strong class="en">09.12</strong><span>개발 시작</span></div>
+    <div><strong class="en">75<small>일</small></strong><span>출시까지 걸린 기간</span></div>
+    <div><strong class="en">968<small>번</small></strong><span>출시 전 작업 기록</span></div>
+    <div><strong class="en">11.26</strong><span>Android · iOS 출시</span></div>
+  </div>
+  <div class="evo-tit reveal"><h3>1인 개발 75일 만의 정식 출시</h3>
+    <p>해외 게임 개발사들이 공개한 개발 기간 추정치에 따르면 일반적인 모바일 퍼즐 게임은 5~8명 규모의 팀에서 약 3~6개월이 걸립니다.</p>
+    <p>성장 시스템과 계정과 서버를 갖춘 게임은 8~15명 규모의 팀에서 6~12개월이 걸리고 실시간 멀티플레이를 더하면 3~6개월이 더 걸립니다.</p></div>
+  <ul class="cmp reveal" aria-label="개발 기간 비교">
+    <li class="ax" aria-hidden="true"><em></em><span><i>0</i><i>6</i><i>12</i><i>18</i></span><b>단위: 개월</b></li>
+    <li><em>캐주얼 퍼즐 게임 (5~8명)</em><span class="bar"><i style="left:16.7%;width:16.7%"></i></span><b>3~6개월</b></li>
+    <li><em>성장·서버를 갖춘 게임 (8~15명)</em><span class="bar"><i style="left:33.3%;width:33.3%"></i></span><b>6~12개월</b></li>
+    <li><em>여기에 실시간 멀티플레이를 더하면</em><span class="bar"><i style="left:50%;width:50%"></i></span><b>9~18개월</b></li>
+    <li class="us"><em>카파우 (1인 개발)</em><span class="bar"><i style="left:0;width:13.9%"></i></span><b>75일</b></li>
+  </ul>
+  <div class="fast-txt reveal">
+    <p>원인터네셔널은 AI 기반 개발 방식을 활용해 실시간 3대3 대전, 캐릭터 성장, 스토리 콘텐츠, 랭킹, 인앱 결제, 광고 시스템을 갖춘 카파우를 1인 개발 체제로 75일 만에 Android와 iOS 두 플랫폼에 정식 출시했습니다.</p>
+    <p>AI를 활용한 원인터네셔널의 개발 효율과 실행력을 보여 주는 사례입니다.</p>
+  </div>
+  <p class="src reveal">※ 비교 수치는 해외 게임 개발사의 공개 추정치이며 프로젝트의 규모와 기술적 복잡도에 따라 달라질 수 있습니다. 퍼즐 3~6개월과 5~8명 · 성장·서버를 갖춘 게임 6~12개월과 8~15명: <a href="https://game-ace.com/blog/how-long-does-it-take-to-make-a-mobile-game/" target="_blank" rel="noopener">Game-Ace</a> / 실시간 멀티플레이 3~6개월 추가: <a href="https://oceanviewgames.co.uk/blog/posts/how-long-does-game-development-take" target="_blank" rel="noopener">Ocean View Games</a> / 9~18개월은 두 수치를 더한 값입니다.</p>
+  <div class="evo-tit reveal"><h3>75일 안에 담은 것</h3><p>아래 내용을 모두 혼자서 만들어 75일 만에 두 스토어에 냈습니다.</p></div>
+  <div class="did reveal">
+    <div><h4>3대3 실시간 대전</h4><p>캐릭터 3명으로 팀을 짜 다른 사람과 실시간으로 겨룹니다.</p></div>
+    <div><h4>모험 100스테이지</h4><p>10개 지역을 지나는 100스테이지와 스토리 만화</p></div>
+    <div><h4>퍼즐 180개</h4><p>퍼즐 180개와 매일 새로 나오는 오늘의 퍼즐</p></div>
+    <div><h4>도전 탑</h4><p>한 주 단위로 순위를 겨루는 주간 순위전</p></div>
+    <div><h4>친구 · 상점 · 광고</h4><p>친구 추가와 친구 대전 · 상점과 결제 · 보상형 광고</p></div>
+    <div><h4>Android · iOS 출시</h4><p>Google Play와 App Store 두 스토어 심사를 통과해 출시</p></div>
+  </div>
+  <div class="evo-tit reveal"><h3>화면으로 본 변화</h3><p>동물 얼굴 타일 몇 개로 시작해 지금의 게임이 되기까지 작업 기록에 남은 그림입니다.</p></div>
+  <div class="evo reveal">
+    <figure class="wide"><img src="images/making/k01_tiles.jpg" alt="카파우 첫 그림. 퍼즐 판에 들어갈 동물 얼굴 타일" loading="lazy"><figcaption><span class="en">09.28</span>첫 그림. 퍼즐 판에 들어갈 동물 얼굴 타일</figcaption></figure>
+    <figure><img src="images/making/k02_lobby1.jpg" alt="카파우 첫 로비 목업" loading="lazy"><figcaption><span class="en">09.30</span>첫 로비 목업</figcaption></figure>
+    <figure><img src="images/making/k03_lobby2.jpg" alt="카파우 로비를 다시 그림. 배경과 말풍선이 들어감" loading="lazy"><figcaption><span class="en">10.02</span>로비를 다시 그림. 배경과 말풍선이 들어감</figcaption></figure>
+    <figure><img src="images/making/k04_title.jpg" alt="카파우 타이틀 화면과 함께 뛸 캐릭터들" loading="lazy"><figcaption><span class="en">10.04</span>타이틀 화면과 함께 뛸 캐릭터들</figcaption></figure>
+    <figure><img src="images/making/k05_tutorial.jpg" alt="카파우 작은 판으로 규칙을 익히는 튜토리얼 목업" loading="lazy"><figcaption><span class="en">10.06</span>작은 판으로 규칙을 익히는 튜토리얼 목업</figcaption></figure>
+    <figure><img src="images/making/k06_story.jpg" alt="카파우 스토리 만화 1장 첫 장면" loading="lazy"><figcaption><span class="en">10.06</span>스토리 만화 1장 첫 장면</figcaption></figure>
+    <figure><img src="images/making/k07_tower.jpg" alt="카파우 도전 탑 목업" loading="lazy"><figcaption><span class="en">10.08</span>도전 탑 목업</figcaption></figure>
+    <figure><img src="images/making/k08_battle.jpg" alt="카파우 실제 게임 대전 화면" loading="lazy"><figcaption><span class="en">10.12</span>실제 게임 대전 화면</figcaption></figure>
+    <figure><img src="images/making/k09_lobby3.jpg" alt="카파우 실제 게임 로비" loading="lazy"><figcaption><span class="en">10.19</span>실제 게임 로비</figcaption></figure>
+  </div>
+  <div class="making-note reveal">
+    <p>위 그림은 작업 기록 중 일부를 제외하거나 추가해 정리한 것으로 작업 기록이 전부 들어가 있지는 않습니다.</p>
+    <p>회사 기술이 드러나는 화면과 아직 공개하지 않은 업데이트 화면은 제외했습니다.</p>
+  </div>
+  <div class="history making reveal">
+    <div class="yr"><strong class="en">2026</strong><ul>
+      <li><span class="en">09.12</span>개발 시작 (퍼즐 판과 맞추기 규칙)</li>
+      <li><span class="en">09.27</span>대전 화면 배치와 돌·얼음 규칙</li>
+      <li><span class="en">09.30</span>캐릭터 표정 연출과 AI 상대 대전</li>
+      <li><span class="en">10.02</span>상점과 결제 연결</li>
+      <li><span class="en">10.06</span>튜토리얼과 스토리 만화 설계 · 온라인 대전 설계 · 아이폰 준비</li>
+      <li><span class="en">10.08</span>도전 탑 설계</li>
+      <li><span class="en">10.13</span>Google Play 내부 테스트 첫 빌드</li>
+      <li><span class="en">10.23</span>사전등록 보상 ‘오크나무 축제’ 세트</li>
+      <li><span class="en">11.02</span>대전을 3대3으로 결정</li>
+      <li><span class="en">11.13</span>스토어 심사용 빌드</li>
+      <li><span class="en">11.26</span>Android · iOS 출시</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="page-sec" id="pawventure"><div class="inner">
+  <div class="h-tit reveal"><div class="label en">PAWVENTURE</div><h2>PAWVENTURE 제작 과정</h2><p>동물 캐릭터가 주인공인 웹툰입니다.</p><p>작가가 그린 원화를 권리의 뿌리로 삼고 AI로 빠르게 다듬습니다.</p></div>
+  <div class="steps reveal">
+    <div><span class="no en">01</span><h3>AI 이미지 레퍼런스</h3><p>장면의 구도와 분위기를 AI 이미지로 먼저 잡습니다.</p></div>
+    <div><span class="no en">02</span><h3>작가 원화</h3><p>레퍼런스를 작가에게 전달하고 작가가 직접 원화를 그립니다.</p><p>이 원화가 회사 권리의 뿌리입니다.</p></div>
+    <div><span class="no en">03</span><h3>캐릭터 설정</h3><p>캐릭터의 앞뒤 모습과 표정과 동작을 정한 설정 자료입니다.</p><p>원화를 다듬을 때 디자인 기준이 됩니다.</p></div>
+    <div><span class="no en">04</span><h3>AI로 다듬기</h3><p>원화의 구도와 포즈와 배경과 글자는 그대로 두고 디테일만 캐릭터 설정에 맞춰 AI로 다듬습니다.</p></div>
+  </div>
+  <div class="evo-tit reveal"><h3>같은 장면이 단계마다 바뀌는 모습</h3></div>
+  <div class="evo pair reveal">
+    <figure><img src="images/making/p01_ref.jpg" alt="PAWVENTURE 01 AI 이미지 레퍼런스" loading="lazy"><figcaption><span class="en">01</span>AI 이미지 레퍼런스</figcaption></figure>
+    <figure><img src="images/making/p02_artist.jpg" alt="PAWVENTURE 02 작가가 그린 원화" loading="lazy"><figcaption><span class="en">02</span>작가가 그린 원화</figcaption></figure>
+    <figure><img src="images/making/p03_sheet.jpg" alt="PAWVENTURE 03 캐릭터 설정" loading="lazy"><figcaption><span class="en">03</span>캐릭터 설정</figcaption></figure>
+    <figure><img src="images/making/p04_ai.jpg" alt="PAWVENTURE 04 원화 구도 그대로 AI로 다듬은 그림" loading="lazy"><figcaption><span class="en">04</span>원화 구도 그대로 AI로 다듬은 그림</figcaption></figure>
+  </div>
+  <div class="copy-note reveal">
+    <p><b>© 주식회사 원인터네셔널</b></p>
+    <p>이 장면의 작가 원화는 한국저작권위원회에 저작권 등록을 신청해 심사를 기다리고 있습니다.</p>
+    <p>이 페이지의 원화와 원화를 바탕으로 한 그림과 캐릭터를 허락 없이 복제하거나 배포하거나 변형해 쓰면 부정경쟁행위(부정경쟁방지법 제2조 제1호 파목)와 저작권 침해가 되어 금지 청구와 손해배상 청구(부정경쟁방지법 제4조·제5조, 저작권법 제123조·제125조)와 형사 처벌(저작권법 제136조)의 대상이 됩니다.</p>
+  </div>
+  <div class="evo-tit law-tit reveal"><div><h3>권리는 이렇게 지킵니다</h3><p>AI로 만들어 저작권이 없는 그림이라도 남이 마음대로 쓰지 못하게 막을 수 있습니다.</p><p>부정경쟁방지법을 앞에 세우고 저작권법이 뒤를 받칩니다.</p></div><div class="hs-ctrl"><button class="prev" aria-label="이전">←</button><button class="next" aria-label="다음">→</button></div></div>
+  <div class="law reveal" data-hs>
+    <div><h4><span class="en">01 · 부정경쟁방지법</span>저작권이 없어도 마음대로 못 씁니다</h4><div class="lx">
+      <p>부정경쟁방지법은 남이 상당한 투자나 노력으로 만든 성과를 공정한 상거래 관행이나 경쟁질서에 반하는 방법으로 자기 영업에 무단으로 쓰는 행위를 부정경쟁행위로 정합니다.</p>
+      <p>이 조항은 그 성과가 저작물인지와 별개로 판단합니다.</p>
+      <p>그래서 AI로 만들어 저작권을 주장하기 어려운 그림이라도 회사가 레퍼런스와 원화와 캐릭터 설정과 다듬기에 들인 투자와 노력의 성과이므로 남이 허락 없이 자기 영업에 쓰지 못하게 막을 수 있습니다.</p>
+      <p>대법원은 골프장의 종합적인 이미지를 3D로 재현해 쓴 사건과 아이돌 화보집 부록 사건에서 이 조항을 적용해 성과를 무단으로 쓴 행위를 부정경쟁행위로 판단했습니다.</p>
+      <p class="cite">부정경쟁방지법 제2조 제1호 파목 · 대법원 2020. 3. 26. 선고 2016다276467 판결 · 대법원 2020. 3. 26.자 2019마6525 결정</p></div></div>
+    <div><h4><span class="en">02 · 부정경쟁방지법</span>무단 사용에는 이렇게 대응합니다</h4><div class="lx">
+      <p>성과의 무단 사용은 법원에서 민사로 다툽니다.</p>
+      <p>무단 사용의 금지와 예방을 청구하고 침해에 쓰인 물건의 폐기와 설비의 제거를 함께 청구할 수 있습니다.</p>
+      <p>손해배상을 청구할 수 있고 법이 정한 손해액 산정 방법(침해자가 얻은 이익 등)을 쓸 수 있습니다.</p>
+      <p>떨어진 신용을 회복하는 조치도 청구할 수 있습니다.</p>
+      <p>캐릭터가 널리 알려진 뒤에는 그 캐릭터를 따라 써서 우리 상품과 혼동을 일으키는 행위가 상품주체 혼동행위가 되어 3년 이하의 징역이나 3천만 원 이하의 벌금 대상이 됩니다.</p>
+      <p class="cite">부정경쟁방지법 제4조 · 제5조 · 제6조 · 제14조의2 · 제2조 제1호 가목 · 제18조 제4항</p></div></div>
+    <div><h4><span class="en">03 · 저작권법</span>권리의 뿌리는 작가 원화입니다</h4><div class="lx">
+      <p>저작권법은 사람의 사상이나 감정을 표현한 창작물만 저작물로 봅니다.</p>
+      <p>작가가 직접 그린 원화는 그 자체로 저작물입니다.</p>
+      <p>회사는 작가와의 계약으로 원화의 저작재산권과 2차적저작물작성권을 함께 넘겨받습니다.</p>
+      <p>저작재산권을 전부 넘겨받아도 특약이 없으면 2차적저작물작성권은 빠진 것으로 추정되기 때문에 이 권리를 따로 적어 넘겨받습니다.</p>
+      <p class="cite">저작권법 제2조 제1호 · 제22조 · 제45조</p></div></div>
+    <div><h4><span class="en">04 · 저작권법</span>최종 그림을 베끼면 원화를 베낀 것이 됩니다</h4><div class="lx">
+      <p>AI가 만든 부분은 사람의 창작이 아니어서 저작물로 보호받기 어렵기 때문에 따로 주장하지 않습니다.</p>
+      <p>최종 그림은 원화의 구도와 포즈와 배경과 글자를 바꾸지 않고 디테일만 다듬은 것이라 원화의 표현이 그대로 담겨 있습니다.</p>
+      <p>원화를 바탕으로 한 저작물이 따로 보호받더라도 원화 저작자의 권리에는 영향이 없습니다.</p>
+      <p>그래서 최종 그림을 베끼면 원화의 창작적 표현을 복제한 것이 되어 원화의 복제권과 2차적저작물작성권 침해로 다툴 수 있습니다.</p>
+      <p>문화체육관광부와 한국저작권위원회의 등록 안내서와 미국 저작권청도 사람이 만든 부분은 AI 결과물 안에 있어도 보호된다는 같은 기준을 씁니다.</p>
+      <p class="cite">저작권법 제2조 제1호 · 제5조 · 제16조 · 제22조 · 「생성형 AI 활용 저작물의 저작권 등록 안내서」(2025.6) · 미국 저작권청 「Copyright and Artificial Intelligence, Part 2」(2025.1)</p></div></div>
+    <div><h4><span class="en">05 · 저작권법</span>침해에는 민사와 형사로 대응합니다</h4><div class="lx">
+      <p>침해를 멈추라는 청구와 손해배상 청구를 할 수 있습니다.</p>
+      <p>원화를 저작권 등록해 두면 침해한 사람에게 과실이 있는 것으로 추정됩니다.</p>
+      <p>침해 전에 등록한 저작물은 실제 손해를 증명하지 않아도 저작물마다 1천만 원(영리 목적의 고의 침해는 5천만 원) 이하의 법정손해배상을 청구할 수 있습니다.</p>
+      <p>고의로 저작재산권을 침해하면 5년 이하의 징역이나 5천만 원 이하의 벌금에 처해집니다.</p>
+      <p class="cite">저작권법 제53조 · 제123조 · 제125조 · 제125조의2 · 제136조</p></div></div>
+    <div><h4><span class="en">06</span>그래서 빠르게 고치고 다시 그릴 수 있습니다</h4><div class="lx">
+      <p>권리는 작가 원화와 회사의 투자가 지키고 AI는 다듬는 속도를 맡습니다.</p>
+      <p>‘AI로 만들었으니 보호받지 못한다’는 말을 피하면서도 수정과 배포는 AI의 속도로 할 수 있습니다.</p>
+      <p>원화의 2차적저작물작성권을 회사가 갖고 있어 원화 구도에 캐릭터 설정만 넣으면 원하는 캐릭터로 몇 번이든 다시 그릴 수 있습니다.</p>
+      <p class="cite">저작권법 제22조 · 제45조</p></div></div>
+  </div>
+  <p class="src reveal">법령 원문: <a href="https://www.law.go.kr/법령/부정경쟁방지및영업비밀보호에관한법률" target="_blank" rel="noopener">국가법령정보센터 부정경쟁방지법</a> · <a href="https://www.law.go.kr/법령/저작권법" target="_blank" rel="noopener">국가법령정보센터 저작권법</a> · <a href="https://www.copyright.or.kr" target="_blank" rel="noopener">한국저작권위원회</a> · <a href="https://www.copyright.gov/ai/" target="_blank" rel="noopener">미국 저작권청 AI 보고서</a></p>
+</div></section>
+
+
+<section class="page-sec" id="zelod"><div class="inner">
+  <div class="h-tit reveal"><div class="label en">ZELOD: PAWVENTURE</div><h2>ZELOD 외주 개발과 폐기</h2><p>개와 고양이가 주인공인 2D 액션 플랫폼 게임입니다.</p><p>첫 게임을 외주로 맡겼고 받은 결과물을 고쳐 쓸 수 없다고 판단해 모바일판을 빠르게 접었습니다.</p></div>
+  <div class="evo reveal">
+    <figure><img src="images/making/z01_concept.jpg" alt="ZELOD 외주사에 전달한 주인공 컨셉" loading="lazy"><figcaption><span class="en">2025.12</span>외주사에 전달한 주인공 컨셉</figcaption></figure>
+    <figure><video src="images/hero/zelod.mp4" autoplay muted loop playsinline preload="metadata" aria-label="외주로 만든 ZELOD 게임 화면"></video><figcaption><span class="en">2026.08</span>외주로 받은 게임 화면</figcaption></figure>
+  </div>
+  <div class="history making reveal">
+    <div class="yr"><strong class="en">2025</strong><ul>
+      <li><span class="en">12.11</span>첫 게임 기획 (반려동물이 주인공인 2D 액션)</li>
+      <li><span class="en">12.22</span>외주사에 초기 기획 문서와 주인공·적·배경 컨셉 전달</li>
+    </ul></div>
+    <div class="yr"><strong class="en">2026</strong><ul>
+      <li><span class="en">01.20</span>외주사 기획서 초안 받음</li>
+      <li><span class="en">01.21</span>초안 질의 전달 (배경 톤 · 스테이지 구조 · 추가 비용 구조)</li>
+      <li><span class="en">08</span>외주 결과물(게임 프로젝트) 받음</li>
+      <li><span class="en">09</span>모바일판을 접고 카파우 개발 시작 (09.12)</li>
+    </ul></div>
+  </div>
+  <div class="evo-tit reveal"><h3>쓸 수 없었던 까닭</h3><p>코드가 몇 개 파일에 뭉쳐 있어 기능별로 떼어 내 고칠 수 없었습니다.</p></div>
+  <div class="keys reveal">
+    <div><strong class="en">42<small>개</small></strong><span>게임 코드 파일</span></div>
+    <div><strong class="en">29,349<small>줄</small></strong><span>게임 코드 전체</span></div>
+    <div><strong class="en">8,119<small>줄</small></strong><span>메인 화면 파일 하나</span></div>
+    <div><strong class="en">55<small>%</small></strong><span>파일 2개에 몰린 코드</span></div>
+  </div>
+  <div class="z-fig reveal">
+    <h4>파일별 코드 줄 수</h4>
+    <ul class="cmp z-bars" aria-label="파일별 코드 줄 수"><li class="us"><em>SceneMain.cs <small>메인 화면</small></em><span class="bar"><i style="width:100.0%"></i></span><b>8,119줄</b></li><li class="us"><em>TUnit.cs <small>캐릭터</small></em><span class="bar"><i style="width:97.5%"></i></span><b>7,919줄</b></li><li><em>TFirebase.cs <small>서버 연결</small></em><span class="bar"><i style="width:26.0%"></i></span><b>2,112줄</b></li><li><em>TEvent.cs <small>이벤트</small></em><span class="bar"><i style="width:23.3%"></i></span><b>1,888줄</b></li><li><em>TUtil.cs <small>공용 기능</small></em><span class="bar"><i style="width:16.1%"></i></span><b>1,311줄</b></li><li><em>TBox.cs <small>상자</small></em><span class="bar"><i style="width:12.5%"></i></span><b>1,016줄</b></li><li><em>나머지 36개 파일 <small>파일당 평균</small></em><span class="bar"><i style="width:2.4%"></i></span><b>194줄</b></li></ul>
+    <p class="z-cap">받은 프로젝트의 게임 코드 42개 파일을 직접 세었습니다. 위 두 파일이 전체 29,349줄의 55%입니다.</p>
+  </div>
+  <div class="z-fig reveal">
+    <h4>한 파일 안에 함께 들어 있던 기능</h4>
+    <div class="z-files">
+      <div><strong>SceneMain.cs <small>8,119줄 · 함수 279개</small></strong><div class="z-chips"><span>스테이지·전투 진행 <b>74</b></span><span>화면 UI·창 <b>65</b></span><span>미션·보상·콤보 <b>43</b></span><span>조작 입력 <b>33</b></span><span>로그인·약관·공유 <b>19</b></span><span>튜토리얼 <b>15</b></span><span>카메라·배경·흔들림 <b>14</b></span><span>상점 <b>4</b></span><span>사운드 <b>3</b></span></div></div>
+      <div><strong>TUnit.cs <small>7,919줄 · 함수 435개</small></strong><div class="z-chips"><span>스킬 <b>119</b></span><span>물리·이동·충돌 <b>91</b></span><span>적 행동(AI) <b>81</b></span><span>피격·데미지 <b>55</b></span><span>조작 명령 <b>35</b></span><span>애니메이션 <b>22</b></span></div></div>
+    </div>
+    <p class="z-cap">숫자는 함수 이름으로 기능을 나눠 센 것입니다. 기능별로 나뉜 구조라면 이 칸 하나하나가 따로 된 파일이어서 하나만 고쳐도 다른 칸에 영향이 없습니다.</p>
+  </div>
+  <div class="rights reveal z-txt">
+    <p>받은 프로젝트를 열어 보니 게임 코드 42개 파일 가운데 2개 파일에 1만 6천여 줄(55%)이 몰려 있었습니다.</p>
+    <p>메인 화면 파일 하나에 조작과 화면 UI와 미션과 카메라와 사운드가 함께 들어 있었고 캐릭터 파일 하나에 물리와 피격과 스킬과 적의 행동이 함께 들어 있었습니다.</p>
+    <p>이렇게 얽혀 있어 기능 하나만 떼어 고치거나 새 기능을 붙일 수 없는 구조였습니다.</p>
+    <p>출시 뒤에도 계속 고치고 더해야 하는 모바일 게임에는 맞지 않는다고 판단했습니다.</p>
+  </div>
+  <div class="evo-tit reveal"><h3>직접 고쳐 보려고도 했습니다</h3></div>
+  <div class="rights reveal">
+    <p>결과물을 받은 뒤 화면을 20% 줄이고 아래쪽에 가상 패드 단추를 만드는 것부터 직접 손을 댔습니다.</p>
+    <p>캐릭터를 더하고 화면을 바꿔 보려 했지만 기능 하나를 떼어 내려 하면 다른 기능이 함께 엮여 나와 따로 고칠 수 없었습니다.</p>
+    <p>전문 개발자라면 더 빨리 고쳤겠지만 기능을 나눠 계속 더해 가기 어려운 구조라는 점은 같았습니다.</p>
+  </div>
+  <div class="z-memo reveal">
+    <figure class="z-note"><figcaption><b>AAA필독!.txt</b><span class="en">2026.09.02</span></figcaption><p>1.수정방향 - 화면 20%줄이고 하단에 가상패드 만들기</p></figure>
+    <figure class="z-plan" aria-label="바꾸려던 화면 배치"><div class="scr">게임 화면 <small>80%</small></div><div class="pad"><i class="dp"></i><span><i></i><i></i><i></i></span></div></figure>
+  </div>
+  <p class="z-cap">받은 프로젝트 폴더에 남긴 작업 메모(왼쪽)와 그 메모대로 바꾸려던 배치(오른쪽)입니다.</p>
+  <div class="evo-tit reveal"><h3>저희가 부족했던 점</h3></div>
+  <div class="rights reveal">
+    <p>외주사에 보낸 기획 문서와 질의서에는 스테이지와 캐릭터와 수익 구조만 담았습니다.</p>
+    <p>코드를 기능별로 나눠 달라는 요구와 개발 중간에 코드를 받아 확인하는 단계는 넣지 않았습니다.</p>
+    <p>그래서 결과물을 다 받은 뒤에야 구조를 볼 수 있었고 이것은 저희가 놓친 부분입니다.</p>
+  </div>
+  <div class="z-docs reveal">
+    <div class="z-pages">
+      <figure><img src="images/making/z02_doc_p2.jpg" alt="외주사에 보낸 초기 전달 문서 2쪽: 주요 시스템 개요" loading="lazy"></figure>
+      <figure><img src="images/making/z03_doc_p3.jpg" alt="외주사에 보낸 초기 전달 문서 3쪽: 전체 플레이와 정리" loading="lazy"></figure>
+    </div>
+    <div class="z-check">
+      <h4>문서에 담은 것</h4>
+      <ul class="ok"><li>캐릭터와 스탯</li><li>조작 (방향키 · 공격 · 점프 · 스킬 3개)</li><li>콤보와 레벨업</li><li>스테이지와 적과 보스</li><li>개발 범위 (캐릭터 2종 · 스테이지 20개)</li></ul>
+      <h4>빠뜨린 것</h4>
+      <ul class="no"><li>코드를 기능별로 나눠 달라는 요구</li><li>개발 중간에 코드를 받아 확인하는 단계</li><li>결과물을 넘겨받을 때 확인할 기준</li></ul>
+    </div>
+  </div>
+  <p class="z-cap">2025년 12월 외주사에 보낸 초기 전달 문서입니다. 다른 게임 화면을 예시로 넣은 1쪽은 싣지 않았습니다.</p>
+  <div class="evo-tit reveal"><h3>돈이 들었어도 빠르게 접었습니다</h3></div>
+  <div class="rights reveal">
+    <p>외주 비용은 이미 들어간 뒤였습니다.</p>
+    <p>하지만 고칠 수 없는 구조 위에 계속 쌓으면 고칠 때마다 비용이 더 들고 출시는 더 늦어집니다.</p>
+    <p>그래서 들어간 비용에 매달리지 않고 모바일판을 접었습니다.</p>
+    <p>그 경험을 바탕으로 다음 게임 카파우는 직접 개발해 75일 만에 출시했습니다.</p>
+    <p>캐릭터와 세계관은 PAWVENTURE 웹툰으로 이어 가고 있고 게임 프로젝트는 나중에 PC판으로 살릴 수 있게 남겨 두었습니다.</p>
+  </div>
+  <div class="evo-tit reveal"><h3>실패한 과정도 남겨 둡니다</h3></div>
+  <div class="rights reveal">
+    <p>잘된 일만 보여 드리지 않고 접은 과정과 저희의 부족한 점까지 그대로 남겨 두었습니다.</p>
+    <p>무엇을 잘못 판단했고 어떻게 바로잡았는지가 다음 판단의 기준이 되기 때문입니다.</p>
+  </div>
+  <div class="z-next reveal"><a class="link-more" href="index.html#deck-03">다음 →</a></div>
+</div></section>
+
+<footer>
+  <div class="inner">
+    <div class="f-top">
+      <div class="f-links"><a href="privacy.html" class="bold">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="about.html#location">오시는 길</a><a href="contact.html">문의하기</a><a href="faq.html">자주 묻는 질문</a></div>
+      <a class="family" href="kapaw/">카파우 공식 페이지 ↗</a>
+    </div>
+    <div class="f-info">
+      <address>
+        <span>주식회사 원인터네셔널</span><span>대표이사 최선웅</span><span>사업자등록번호 547-86-03664</span><br>
+        <span>충북 청주시 청원구 내수읍 은곡묵방길 52-10 203동 402호</span><br>
+        <span>전화 010-8331-1407</span><span>팩스 0504-097-1407</span><span>이메일 admin@oneintl2025.com</span>
+      </address>
+      <div class="copy en">© 2025 ONE International Inc. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js?v=20261207v"></script>
+</body>
+</html>

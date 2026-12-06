@@ -43,44 +43,71 @@ img{display:block;max-width:100%}
 #gnb.on .lang,#gnb.scrolled .lang{color:var(--muted)}
 #gnb.on .lang b,#gnb.scrolled .lang b{color:var(--ink)}
 #gnb.on .btn-all span,#gnb.scrolled .btn-all span{background:var(--ink)}
-#gnb.on::after{height:210px}
+#gnb.on::after{height:var(--sub-h,330px)}
 #gnb.on .sub{opacity:1;visibility:visible}
 
-/* ===== 첫 화면 슬라이드 ===== */
-.visual{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--navy-ink);color:#fff}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;display:flex;align-items:center}
-.slide.active{opacity:1}
-.slide .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.08);transition:transform 7s ease-out}
-.slide.active .bg{transform:scale(1)}
-.s1 .bg{background:
-   radial-gradient(900px 500px at 78% 30%,rgba(60,110,200,.55),transparent 60%),
-   radial-gradient(600px 400px at 15% 85%,rgba(242,163,58,.18),transparent 60%),
-   linear-gradient(160deg,var(--navy-ink),var(--navy-deep) 55%,var(--navy))}
-.s1 .bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px}
-.s2 .bg{background:radial-gradient(700px 500px at 20% 70%,rgba(242,163,58,.16),transparent 60%),linear-gradient(160deg,var(--navy-ink),var(--navy-deep))}
-.s2 .pic{position:absolute;top:0;right:0;bottom:0;width:60%;background:url(../kapaw/img/hero.webp) 45% center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%);transform:scale(1.06);transition:transform 7s ease-out}
-.s2.active .pic{transform:scale(1)}
-.slide .copy{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:0 40px}
-.copy .kicker{font-size:15px;font-weight:600;letter-spacing:.18em;color:var(--accent);margin-bottom:22px;opacity:0;transform:translateY(20px);transition:.8s .3s}
-.copy h2{font-size:76px;line-height:1.15;font-weight:900;letter-spacing:-.03em;margin-bottom:28px;opacity:0;transform:translateY(30px);transition:.9s .45s}
-.copy p{font-size:20px;color:rgba(255,255,255,.78);max-width:560px;opacity:0;transform:translateY(20px);transition:.8s .65s}
-.copy .more{display:inline-flex;align-items:center;gap:14px;margin-top:44px;font-size:15px;font-weight:700;padding:15px 28px;border:1px solid rgba(255,255,255,.5);border-radius:999px;opacity:0;transition:.8s .85s,background .2s}
-.copy .more:hover{background:#fff;color:var(--ink)}
-.slide.active .kicker,.slide.active h2,.slide.active p,.slide.active .more{opacity:1;transform:none}
-.s1 .mark{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-size:clamp(200px,26vw,420px);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.12);z-index:1;user-select:none}
+/* ===== 첫 화면: 가운데 첫마디 + 배경 작품 영상 ===== */
+.visual{position:relative;height:100vh;min-height:680px;overflow:hidden;background:#05080f;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
+.reel{position:absolute;inset:0}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.reel video.on{opacity:1}
+.reel video{filter:saturate(.8) brightness(1)}
+.reel video.pw{filter:saturate(.7) brightness(.75)}
+.reel::after{content:"";position:absolute;inset:0;background:rgba(3,6,14,.45)}
+.v-copy{position:relative;z-index:2;padding:0 24px 40px;max-width:100%}
+.v-copy h2{font-size:clamp(44px,7.6vw,118px);line-height:1.3;font-weight:900;letter-spacing:-.045em}
+.v-copy .ln{display:block;overflow:hidden;padding-top:.5em;margin-top:-.5em}
+/* 글자가 하나씩 위에서 내려옴(줄마다 가려진 틀 안에서) — 12-07 대표 "옆 말고 위에서 아래로" */
+.v-copy .ch{display:inline-block;white-space:pre;transform:translateY(-70%);opacity:0;animation:fall .95s cubic-bezier(.2,.75,.1,1) forwards;animation-delay:calc(var(--d) * 55ms + .1s)}
+/* 위 줄과 겹치는 자리를 지나며 내려오므로 내려오는 동안 투명했다가 짙어짐 */
+@keyframes fall{0%{transform:translateY(-70%);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
+/* 회사 이름 풀이: 채우기 없이 굵기로만 강조. 나머지 글자는 가늘게, '하나'·'세계'만 굵게. 단어 위에 작은 영문(ONE·INTERNATIONAL) */
+.v-copy h2{font-weight:300}
+.v-copy .key{position:relative;display:inline-block;line-height:1;font-weight:900}
+/* 회사 이름 연결: 제목 아래 영문 한 줄, ONE·INTERNATIONAL만 흰색 굵게 */
+.v-en{margin-top:26px;font-size:clamp(12px,1.25vw,17px);font-weight:600;letter-spacing:.34em;color:rgba(255,255,255,.5);opacity:0;animation:fade 1s 1.2s forwards}
+.v-en b{color:#fff;font-weight:800}
+.v-copy .word{display:inline-block;line-height:1}
+.v-copy .ln+.ln{margin-top:-.42em}
+.v-line{display:block;width:min(560px,70vw);height:1px;margin:44px auto 30px;background:rgba(255,255,255,.55);transform:scaleX(0);animation:draw 1.2s 2.5s cubic-bezier(.6,0,.2,1) forwards}
+.v-copy p{font-size:19px;color:rgba(255,255,255,.82);line-height:1.75;opacity:0;animation:fade 1s 3s forwards}
+@keyframes rise{to{transform:none}}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes show{to{opacity:1}}
+@keyframes sweep{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes fade{to{opacity:1}}
+.lock .v-copy .ch,.lock .v-en,.lock .v-copy .tc,.lock .v-line,.lock .v-copy p{animation:none}
+/* 아래 줄: 지금 나오는 작품 · 스크롤 · 카파우 */
+.v-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:0 48px 36px}
+.v-cap{justify-self:start;text-align:left}
+.v-cap b{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.75);margin-bottom:10px;transition:opacity .4s}
+.v-dots{display:flex;gap:6px}
+.v-dots i{width:30px;height:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.v-dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:fill var(--dur,10.5s) linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.v-scroll{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.7)}
+.v-scroll i{width:1px;height:46px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.v-scroll i::after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:#fff;animation:drop 2s ease-in-out infinite}
+@keyframes drop{to{top:46px}}
+.v-kapaw{justify-self:end;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);transition:background .2s;text-align:left}
+.v-kapaw:hover{background:rgba(255,255,255,.2)}
+.v-kapaw img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
+.v-kapaw small{display:block;font-size:12px;color:rgba(255,255,255,.65);line-height:1.3}
+.v-kapaw b{font-size:15px}
+.v-kapaw em{font-style:normal;color:#fff;margin-left:4px}
 
-.v-ctrl{position:absolute;left:0;right:0;bottom:56px;z-index:5}
-.v-ctrl .inner{display:flex;align-items:center;gap:22px}
-.v-num{font-size:14px;font-weight:600;white-space:nowrap}
-.v-num em{font-style:normal;color:var(--accent)}
-.v-bar{width:180px;height:2px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
-.v-bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
-.v-bar i.run{animation:fill 6s linear forwards}
-@keyframes fill{to{transform:scaleX(1)}}
-.v-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;font-size:13px}
-.scroll{position:absolute;right:40px;bottom:56px;z-index:5;font-size:11px;letter-spacing:.3em;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7)}
-.scroll::after{content:"";width:1px;height:60px;background:linear-gradient(rgba(255,255,255,.8),transparent);animation:drop 1.8s infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* '하나'·'세계'는 흰색 굵은 글로 강조 (어두운 영상 위라 남색은 안 보여 12-07 바꿈), 나머지 글자는 흰색 가는 글 */
+.v-copy .key{color:#fff}
+/* 하나·세계·ONE·INTERNATIONAL: 회사 남색 글자 위로 빛줄기 하나가 사선으로 지나감 (2.4초 지나가고 2.6초 쉼)
+   빛줄기 위치(--s)는 첫 화면 기준 하나로 움직임. 글자마다 자기 자리(--x와 site.js)만큼 빼서 같은 빛이 차례로 지나가게 함 */
+@property --s{syntax:'<length>';inherits:true;initial-value:-400px}
+.visual{animation:shine 5s 2.2s ease-in-out infinite}
+@keyframes shine{0%{--s:-400px}48%,100%{--s:calc(100vw + 400px)}}
+/* 흰 글자 위로 밝은 파랑 · 가운데 남색 빛줄기. 그림 폭을 넉넉히(8000px) 잡아 빛줄기가 어디 있든 글자를 다 덮음 (2400px일 때 빛줄기가 끝에 머무는 동안 앞 글자가 덮이지 않아 투명해짐) */
+.v-copy .key .ch,.v-en b{color:transparent;background:linear-gradient(115deg,#fff 0 calc(50% - 56px),#9db6e3 calc(50% - 26px),var(--navy) calc(50% - 7px) calc(50% + 7px),#9db6e3 calc(50% + 26px),#fff calc(50% + 56px) 100%) no-repeat;background-size:8000px 100%;background-position:calc(var(--s) - var(--x,0px) - 4000px) 0;-webkit-background-clip:text;background-clip:text;padding:0 .08em;margin:0 -.08em}
+.v-en{color:#fff}
+.v-copy p{color:#fff}
 
 /* ===== 공통 구역 ===== */
 .sec{padding:140px 0}
@@ -98,11 +125,13 @@ img{display:block;max-width:100%}
 
 /* ===== 회사 소개 요약 ===== */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
-.about .statement{font-size:38px;line-height:1.5;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.about .statement{font-size:38px;line-height:1.5;font-weight:700;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty}
+.about .statement .nw{white-space:nowrap}
 .about .statement em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,163,58,.35) 62%)}
 .about .txt p{font-size:17px;margin-bottom:18px}
 .about .sign{display:flex;align-items:center;gap:16px;margin:32px 0 40px;font-size:15px;color:var(--muted)}
 .about .sign b{font-size:20px;color:var(--ink);letter-spacing:.35em}
+.about .sign .sig{height:72px;width:auto;margin-left:-6px}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);margin-top:110px;border-top:2px solid var(--ink)}
 .keys div{padding:34px 28px 0;border-left:1px solid var(--line)}
 .keys div:first-child{border-left:0;padding-left:0}
@@ -210,17 +239,21 @@ footer{background:#060f24;color:rgba(255,255,255,.55);font-size:14px;padding:56p
 }
 @media (max-width:768px){
   :root{--gnb-h:66px}
-  .inner,.slide .copy{padding:0 20px}
+  .inner{padding:0 20px}
   .logo img{width:38px;height:38px}
   .logo b{font-size:15px}
-  .copy h2{font-size:42px}
-  .copy p{font-size:16.5px}
-  .s1 .mark{font-size:180px;right:-30px;top:18%}
-  .s2 .pic{width:100%;bottom:38%;background-image:url(../kapaw/img/hero_m.webp);background-position:center;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 35%);mask-image:linear-gradient(0deg,transparent 0,#000 35%)}
-  .s2{align-items:flex-end;padding-bottom:150px}
-  .scroll{display:none}
-  .v-ctrl{bottom:70px}
-  .v-bar{width:90px}
+  .reel video.pw{object-position:40% center}
+  .v-copy h2{font-size:min(44px,11.5vw);line-height:1.35}
+  .v-en{margin-top:18px;font-size:10.5px;letter-spacing:.2em}
+  .v-line{margin:30px auto 22px}
+  .v-copy p{font-size:15px}
+  .v-foot{grid-template-columns:1fr auto;padding:0 20px 26px}
+  .v-scroll{display:none}
+  .v-kapaw{padding:6px 14px 6px 6px;gap:10px}
+  .v-kapaw img{width:34px;height:34px}
+  .v-kapaw small{display:none}
+  .v-kapaw b{font-size:13px}
+  .reel video.gd{object-position:40% center}
   .sec{padding:90px 0}
   .sec-tit{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:44px}
   .sec-tit h3{font-size:32px}
@@ -252,4 +285,74 @@ footer{background:#060f24;color:rgba(255,255,255,.55);font-size:14px;padding:56p
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
   .reveal{opacity:1;transform:none}
+  .v-copy .ch{opacity:1;transform:none}
+}
+
+/* 회사소개 자세히 보기: 한 장씩 넘기는 소개 창 (흰 바탕·회사 남색, 화살표·점·키보드·밀기로 넘김) */
+#deck{position:fixed;inset:0;z-index:300;background:#fff;display:grid;grid-template-rows:var(--gnb-h) 1fr auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#deck.open{opacity:1;visibility:visible}
+#deck .top{display:flex;align-items:center;justify-content:space-between;width:100%;border-bottom:1px solid var(--line)}
+#deck .top b{font-size:17px;color:var(--ink)}
+#deck .x{font-size:34px;line-height:1;color:var(--ink);background:none;border:0;cursor:pointer;padding:4px 6px}
+#deck .stage{overflow:hidden;min-height:0}
+#deck .track{display:flex;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+#deck .sl{flex:0 0 100%;height:100%;overflow-y:auto;display:flex}
+#deck .sl .in{width:100%;max-width:820px;margin:auto;padding:28px 40px}
+#deck .no{font-size:14px;font-weight:600;letter-spacing:.2em;color:var(--navy);margin-bottom:18px}
+#deck h3{font-size:44px;line-height:1.35;font-weight:900;color:var(--ink);letter-spacing:-.03em;margin-bottom:26px}
+#deck p{font-size:19px;line-height:1.85;color:var(--body)}
+#deck p+p{margin-top:12px}
+/* 작품별 개발 과정 링크: 작품이 늘면 링크만 더함 */
+#deck .more{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:30px}
+#deck .sign{display:flex;align-items:center;gap:16px;margin-top:24px;font-size:15px;color:var(--muted)}
+#deck .sign b{font-size:20px;color:var(--ink);letter-spacing:.35em}
+#deck .sign .sig{height:80px;width:auto}
+#deck .ctrl{display:flex;align-items:center;justify-content:center;gap:28px;padding:20px 20px 40px}
+#deck .ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;transition:border-color .2s,color .2s,opacity .2s}
+#deck .ctrl button:hover:not(:disabled){border-color:var(--navy);color:var(--navy)}
+#deck .ctrl button:disabled{opacity:.3;cursor:default}
+#deck .dots{display:flex;gap:8px}
+#deck .dots i{width:30px;height:3px;background:var(--line);cursor:pointer;transition:background .3s}
+#deck .dots i.on{background:var(--navy)}
+#deck .nw{white-space:nowrap}
+@media(max-width:768px){
+  #deck h3{font-size:28px;margin-bottom:20px}
+  #deck p{font-size:16.5px}
+  #deck .sl .in{padding:18px 20px}
+  #deck .sign{margin-top:24px}
+  #deck .ctrl{gap:18px;padding-bottom:28px}
+  #deck .ctrl button{width:46px;height:46px}
+  #deck .dots i{width:22px}
+  #deck .sign .sig{height:64px}
+}
+/* 첫 화면 글: 밝고 복잡한 영상(카파우 퍼즐판) 위에서도 읽히게 글자 둘레에 옅은 그림자 (판·띠 없이 글자 모양만) */
+.v-copy h2,.v-en,.v-copy p{filter:drop-shadow(0 2px 14px rgba(0,0,0,.5))}
+
+/* ===== 첫 화면 12-07: 왼쪽 글자 · 오른쪽 작품 영상 칸 (휴대폰은 위 글자 · 아래 영상)
+   등장: 글자가 가운데 → '하' 위 빛 알갱이 → '계'에서 번쩍 → 영상 칸이 그 자리에서 튀어나오고 글자는 왼쪽으로 (site.js startHero) ===== */
+.visual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:5vw;padding:var(--gnb-h) 6vw 110px;text-align:left;background:radial-gradient(ellipse 60% 70% at 72% 50%,rgba(30,66,129,.32),transparent 70%),#05080f;animation:none}
+.visual .v-copy{padding:0;grid-column:1;grid-row:1}
+.v-copy h2{font-size:clamp(36px,4.4vw,84px)}
+.v-copy .ln>span{display:inline-block}
+.v-copy h2 .ln,.v-en,.v-line,.v-copy p{transition:translate 1.05s cubic-bezier(.6,0,.2,1)}
+.v-line{width:min(420px,80%);margin:36px 0 26px;transform-origin:left}
+.v-en{animation-delay:5.2s}
+.v-line{animation-delay:5.45s}
+.v-copy p{animation-delay:5.8s}
+.reel{position:relative;inset:auto;grid-column:2;grid-row:1;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 60px rgba(30,66,129,.35);transition:transform .95s cubic-bezier(.2,1.25,.35,1),opacity .35s}
+.reel::after{display:none}
+.reel video,.reel video.pw{filter:none}
+.visual.intro .reel{transform:scale(.04);opacity:0}
+/* 빛 알갱이: 흰 속 + 십자 빛 + 밝은 파랑 번짐, '계'로 갈 때는 남색 번짐 */
+.v-spark,.v-ring{position:absolute;left:0;top:0;z-index:4;pointer-events:none;opacity:0}
+.v-spark{width:64px;height:64px;background:radial-gradient(circle,#fff 0 9%,rgba(157,182,227,.9) 16%,rgba(157,182,227,0) 46%);filter:drop-shadow(0 0 10px #9db6e3) drop-shadow(0 0 22px #9db6e3);transition:filter .4s}
+.v-spark::before,.v-spark::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:100%;transform:translate(-50%,-50%);background:linear-gradient(transparent,#fff 45% 55%,transparent);border-radius:4px}
+.v-spark::after{width:100%;height:4px;background:linear-gradient(90deg,transparent,#fff 45% 55%,transparent)}
+.v-spark.navy{filter:drop-shadow(0 0 10px #9db6e3) drop-shadow(0 0 26px var(--navy)) drop-shadow(0 0 40px var(--navy))}
+.v-ring{width:60px;height:60px;border-radius:50%;border:2px solid #9db6e3;box-shadow:0 0 18px #9db6e3,inset 0 0 12px rgba(157,182,227,.6)}
+@media (max-width:900px){
+  .visual{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:36px;padding:calc(var(--gnb-h) + 20px) 20px 120px;text-align:center}
+  .visual .v-copy{grid-column:1;grid-row:1}
+  .reel{grid-column:1;grid-row:2;width:100%;border-radius:16px}
+  .v-line{margin:26px auto 20px;transform-origin:center}
 }
