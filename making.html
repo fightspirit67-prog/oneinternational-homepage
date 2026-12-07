@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261207v">
-<link rel="stylesheet" href="css/sub.css?v=20261207v">
+<link rel="stylesheet" href="css/site.css?v=20261207w">
+<link rel="stylesheet" href="css/sub.css?v=20261207w">
 </head>
 <body>
 <header id="gnb">
@@ -178,74 +178,14 @@
       <li><span class="en">09</span>모바일판을 접고 카파우 개발 시작 (09.12)</li>
     </ul></div>
   </div>
-  <div class="evo-tit reveal"><h3>쓸 수 없었던 까닭</h3><p>코드가 몇 개 파일에 뭉쳐 있어 기능별로 떼어 내 고칠 수 없었습니다.</p></div>
-  <div class="keys reveal">
-    <div><strong class="en">42<small>개</small></strong><span>게임 코드 파일</span></div>
-    <div><strong class="en">29,349<small>줄</small></strong><span>게임 코드 전체</span></div>
-    <div><strong class="en">8,119<small>줄</small></strong><span>메인 화면 파일 하나</span></div>
-    <div><strong class="en">55<small>%</small></strong><span>파일 2개에 몰린 코드</span></div>
-  </div>
-  <div class="z-fig reveal">
-    <h4>파일별 코드 줄 수</h4>
-    <ul class="cmp z-bars" aria-label="파일별 코드 줄 수"><li class="us"><em>SceneMain.cs <small>메인 화면</small></em><span class="bar"><i style="width:100.0%"></i></span><b>8,119줄</b></li><li class="us"><em>TUnit.cs <small>캐릭터</small></em><span class="bar"><i style="width:97.5%"></i></span><b>7,919줄</b></li><li><em>TFirebase.cs <small>서버 연결</small></em><span class="bar"><i style="width:26.0%"></i></span><b>2,112줄</b></li><li><em>TEvent.cs <small>이벤트</small></em><span class="bar"><i style="width:23.3%"></i></span><b>1,888줄</b></li><li><em>TUtil.cs <small>공용 기능</small></em><span class="bar"><i style="width:16.1%"></i></span><b>1,311줄</b></li><li><em>TBox.cs <small>상자</small></em><span class="bar"><i style="width:12.5%"></i></span><b>1,016줄</b></li><li><em>나머지 36개 파일 <small>파일당 평균</small></em><span class="bar"><i style="width:2.4%"></i></span><b>194줄</b></li></ul>
-    <p class="z-cap">받은 프로젝트의 게임 코드 42개 파일을 직접 세었습니다. 위 두 파일이 전체 29,349줄의 55%입니다.</p>
-  </div>
-  <div class="z-fig reveal">
-    <h4>한 파일 안에 함께 들어 있던 기능</h4>
-    <div class="z-files">
-      <div><strong>SceneMain.cs <small>8,119줄 · 함수 279개</small></strong><div class="z-chips"><span>스테이지·전투 진행 <b>74</b></span><span>화면 UI·창 <b>65</b></span><span>미션·보상·콤보 <b>43</b></span><span>조작 입력 <b>33</b></span><span>로그인·약관·공유 <b>19</b></span><span>튜토리얼 <b>15</b></span><span>카메라·배경·흔들림 <b>14</b></span><span>상점 <b>4</b></span><span>사운드 <b>3</b></span></div></div>
-      <div><strong>TUnit.cs <small>7,919줄 · 함수 435개</small></strong><div class="z-chips"><span>스킬 <b>119</b></span><span>물리·이동·충돌 <b>91</b></span><span>적 행동(AI) <b>81</b></span><span>피격·데미지 <b>55</b></span><span>조작 명령 <b>35</b></span><span>애니메이션 <b>22</b></span></div></div>
-    </div>
-    <p class="z-cap">숫자는 함수 이름으로 기능을 나눠 센 것입니다. 기능별로 나뉜 구조라면 이 칸 하나하나가 따로 된 파일이어서 하나만 고쳐도 다른 칸에 영향이 없습니다.</p>
-  </div>
-  <div class="rights reveal z-txt">
-    <p>받은 프로젝트를 열어 보니 게임 코드 42개 파일 가운데 2개 파일에 1만 6천여 줄(55%)이 몰려 있었습니다.</p>
-    <p>메인 화면 파일 하나에 조작과 화면 UI와 미션과 카메라와 사운드가 함께 들어 있었고 캐릭터 파일 하나에 물리와 피격과 스킬과 적의 행동이 함께 들어 있었습니다.</p>
-    <p>이렇게 얽혀 있어 기능 하나만 떼어 고치거나 새 기능을 붙일 수 없는 구조였습니다.</p>
-    <p>출시 뒤에도 계속 고치고 더해야 하는 모바일 게임에는 맞지 않는다고 판단했습니다.</p>
-  </div>
-  <div class="evo-tit reveal"><h3>직접 고쳐 보려고도 했습니다</h3></div>
+  <div class="evo-tit reveal"><h3>문제가 보이면 과감히 접습니다</h3></div>
   <div class="rights reveal">
-    <p>결과물을 받은 뒤 화면을 20% 줄이고 아래쪽에 가상 패드 단추를 만드는 것부터 직접 손을 댔습니다.</p>
-    <p>캐릭터를 더하고 화면을 바꿔 보려 했지만 기능 하나를 떼어 내려 하면 다른 기능이 함께 엮여 나와 따로 고칠 수 없었습니다.</p>
-    <p>전문 개발자라면 더 빨리 고쳤겠지만 기능을 나눠 계속 더해 가기 어려운 구조라는 점은 같았습니다.</p>
-  </div>
-  <div class="z-memo reveal">
-    <figure class="z-note"><figcaption><b>AAA필독!.txt</b><span class="en">2026.09.02</span></figcaption><p>1.수정방향 - 화면 20%줄이고 하단에 가상패드 만들기</p></figure>
-    <figure class="z-plan" aria-label="바꾸려던 화면 배치"><div class="scr">게임 화면 <small>80%</small></div><div class="pad"><i class="dp"></i><span><i></i><i></i><i></i></span></div></figure>
-  </div>
-  <p class="z-cap">받은 프로젝트 폴더에 남긴 작업 메모(왼쪽)와 그 메모대로 바꾸려던 배치(오른쪽)입니다.</p>
-  <div class="evo-tit reveal"><h3>저희가 부족했던 점</h3></div>
-  <div class="rights reveal">
-    <p>외주사에 보낸 기획 문서와 질의서에는 스테이지와 캐릭터와 수익 구조만 담았습니다.</p>
-    <p>코드를 기능별로 나눠 달라는 요구와 개발 중간에 코드를 받아 확인하는 단계는 넣지 않았습니다.</p>
-    <p>그래서 결과물을 다 받은 뒤에야 구조를 볼 수 있었고 이것은 저희가 놓친 부분입니다.</p>
-  </div>
-  <div class="z-docs reveal">
-    <div class="z-pages">
-      <figure><img src="images/making/z02_doc_p2.jpg" alt="외주사에 보낸 초기 전달 문서 2쪽: 주요 시스템 개요" loading="lazy"></figure>
-      <figure><img src="images/making/z03_doc_p3.jpg" alt="외주사에 보낸 초기 전달 문서 3쪽: 전체 플레이와 정리" loading="lazy"></figure>
-    </div>
-    <div class="z-check">
-      <h4>문서에 담은 것</h4>
-      <ul class="ok"><li>캐릭터와 스탯</li><li>조작 (방향키 · 공격 · 점프 · 스킬 3개)</li><li>콤보와 레벨업</li><li>스테이지와 적과 보스</li><li>개발 범위 (캐릭터 2종 · 스테이지 20개)</li></ul>
-      <h4>빠뜨린 것</h4>
-      <ul class="no"><li>코드를 기능별로 나눠 달라는 요구</li><li>개발 중간에 코드를 받아 확인하는 단계</li><li>결과물을 넘겨받을 때 확인할 기준</li></ul>
-    </div>
-  </div>
-  <p class="z-cap">2025년 12월 외주사에 보낸 초기 전달 문서입니다. 다른 게임 화면을 예시로 넣은 1쪽은 싣지 않았습니다.</p>
-  <div class="evo-tit reveal"><h3>돈이 들었어도 빠르게 접었습니다</h3></div>
-  <div class="rights reveal">
-    <p>외주 비용은 이미 들어간 뒤였습니다.</p>
-    <p>하지만 고칠 수 없는 구조 위에 계속 쌓으면 고칠 때마다 비용이 더 들고 출시는 더 늦어집니다.</p>
+    <p>받은 결과물은 출시 뒤에도 계속 고치고 더해 가야 하는 모바일 게임으로 이어 가기 어렵다고 판단했습니다.</p>
+    <p>비용은 이미 들어간 뒤였습니다.</p>
+    <p>하지만 맞지 않는 바탕 위에 계속 쌓으면 고칠 때마다 비용이 더 들고 출시는 더 늦어집니다.</p>
     <p>그래서 들어간 비용에 매달리지 않고 모바일판을 접었습니다.</p>
     <p>그 경험을 바탕으로 다음 게임 카파우는 직접 개발해 75일 만에 출시했습니다.</p>
     <p>캐릭터와 세계관은 PAWVENTURE 웹툰으로 이어 가고 있고 게임 프로젝트는 나중에 PC판으로 살릴 수 있게 남겨 두었습니다.</p>
-  </div>
-  <div class="evo-tit reveal"><h3>실패한 과정도 남겨 둡니다</h3></div>
-  <div class="rights reveal">
-    <p>잘된 일만 보여 드리지 않고 접은 과정과 저희의 부족한 점까지 그대로 남겨 두었습니다.</p>
-    <p>무엇을 잘못 판단했고 어떻게 바로잡았는지가 다음 판단의 기준이 되기 때문입니다.</p>
   </div>
   <div class="z-next reveal"><a class="link-more" href="index.html#deck-03">다음 →</a></div>
 </div></section>
@@ -267,6 +207,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=20261207v"></script>
+<script src="js/site.js?v=20261207w"></script>
 </body>
 </html>
