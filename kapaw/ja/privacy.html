@@ -252,17 +252,17 @@
                     <li><strong>情報が取り扱われる国：</strong>米国など Google のデータセンターがある国（ゲームデータの保存は大韓民国・ソウル、リアルタイム対戦とログイン状態はシンガポールのサーバー）</li>
                     <li><strong>送信の時期と方法：</strong>サービスのご利用時に、ネットワークを通じて随時送信</li>
                     <li><strong>送信される情報：</strong>ゲストアカウントの識別子、ゲームの進行情報、ニックネームとフレンド情報、通報の内容、端末・接続情報、クラッシュ情報、利用状況の統計、プッシュ通知トークン（通知を許可した場合）、広告識別子（同意した場合）、事前登録の携帯電話番号（同意した場合）</li>
-                    <li><strong>利用目的：</strong>アカウントの認証とデータの保存（Firebase Authentication、Cloud Firestore、Cloud Functions）、利用状況の統計とクラッシュの分析（Google Analytics for Firebase、Firebase Crashlytics）、リモート設定（Firebase Remote Config）、リアルタイム対戦とログイン状態（Firebase Realtime Database）、プッシュ通知（Firebase Cloud Messaging）、正規アプリの確認（Firebase App Check）、広告の配信（Google AdMob）</li>
+                    <li><strong>利用目的：</strong>アカウントの認証とデータの保存（Firebase Authentication、Cloud Firestore、Cloud Functions）、利用状況の統計とクラッシュの分析（Google Analytics for Firebase、Firebase Crashlytics）、リモート設定（Firebase Remote Config）、リアルタイム対戦とログイン状態（Firebase Realtime Database）、プッシュ通知（Firebase Cloud Messaging）、正規アプリの確認（Firebase App Check）、広告の配信（Google AdMob）、広告効果の測定と広告の最適化（Google 広告 — 広告からインストールしたお客様のアプリ利用記録と広告収益をもとに広告の効果を測り、似たお客様に広告を表示）</li>
                     <li><strong>保存期間：</strong>アカウントの削除、または委託契約の終了まで（事前登録の携帯電話番号は「3. 保存期間」のとおり）</li>
                     <li><strong>送信を望まない場合：</strong>国外のサーバーの利用はゲームの提供に欠かせないため、送信を望まない場合は、ご利用を中止のうえアカウントの削除をご依頼ください。広告識別子は、パーソナライズ広告に同意しない、または同意を取り消すことで送信されなくなります。</li>
                 </ul>
-                <p>広告効果の測定のため、次のとおり情報の取扱いを委託しており、その過程で情報が日本国外に送信されます（Android・iPhone アプリ）。</p>
+                <p>広告効果の測定と広告の最適化のため、次のとおり情報の取扱いを委託しており、その過程で情報が日本国外に送信されます（Android・iPhone アプリ）。</p>
                 <ul>
                     <li><strong>委託先：</strong>Meta Platforms, Inc.（連絡先：https://www.facebook.com/privacy/policy）</li>
                     <li><strong>情報が取り扱われる国：</strong>米国など Meta のデータセンターがある国</li>
-                    <li><strong>送信の時期と方法：</strong>アプリのインストール・起動・アプリ内購入の際に、ネットワークを通じて送信</li>
-                    <li><strong>送信される情報：</strong>アプリのインストール・起動の記録、アプリ内購入の記録（商品、金額）、端末・接続情報（端末の機種、OS、アプリのバージョン、IPアドレス）、端末にインストールされた Facebook・Instagram アプリが提供する広告連携用の識別子、広告識別子（パーソナライズ広告に同意した場合）</li>
-                    <li><strong>利用目的：</strong>Instagram・Facebook の広告を見てアプリをインストールしたかどうかを確認する広告効果測定（Meta アプリイベント SDK）</li>
+                    <li><strong>送信の時期と方法：</strong>アプリのインストール・起動・アプリ内購入の際とゲームのご利用中に、ネットワークを通じて送信</li>
+                    <li><strong>送信される情報：</strong>アプリのインストール・起動の記録、アプリの利用記録（ゲームの進行・プレイの記録）、アプリ内購入の記録（商品、金額）、端末・接続情報（端末の機種、OS、アプリのバージョン、IPアドレス）、端末にインストールされた Facebook・Instagram アプリが提供する広告連携用の識別子、広告識別子（パーソナライズ広告に同意した場合）</li>
+                    <li><strong>利用目的：</strong>Instagram・Facebook 広告の効果測定と広告の最適化 — 広告を見てアプリをインストールし、ご利用いただいたかを確認し、似たお客様に広告を表示（Meta アプリイベント SDK）</li>
                     <li><strong>保存期間：</strong>委託契約の終了、または Meta の定める保存期間まで</li>
                     <li><strong>送信を望まない場合：</strong>広告識別子は、パーソナライズ広告に同意しない、または同意を取り消すことで送信されなくなります。端末の設定で広告IDを削除したり、広告のパーソナライズをオフにしたりすることもできます。iPhone では、アプリによるトラッキングを許可しなければ広告識別子は送信されません。いずれの場合も、ゲームのご利用に制限はありません。</li>
                 </ul>
@@ -294,11 +294,11 @@
                 <ul>
                     <li><strong>Google LLC</strong>（Firebase、Google Analytics for Firebase、Firebase Crashlytics、Google AdMob など）<br>
                         送信される情報：ゲストアカウントの識別子、端末・接続情報、クラッシュ情報、ゲーム内の操作の記録、プッシュ通知トークン（通知を許可した場合）、広告識別子（同意した場合）<br>
-                        当社の利用目的：アカウントの認証とデータの保存、利用状況の統計とクラッシュの分析、プッシュ通知、正規アプリの確認、広告の配信<br>
+                        当社の利用目的：アカウントの認証とデータの保存、利用状況の統計とクラッシュの分析、プッシュ通知、正規アプリの確認、広告の配信、広告効果の測定と広告の最適化<br>
                         送信先での利用目的：上記サービスの提供。詳しくは Google LLC の説明（https://business.safety.google/intl/ja/tba-jp/）をご覧ください。</li>
                     <li><strong>Meta Platforms, Inc.</strong>（Meta アプリイベント SDK）<br>
-                        送信される情報：アプリのインストール・起動の記録、アプリ内購入の記録（商品、金額）、端末・接続情報、Facebook・Instagram アプリが提供する広告連携用の識別子、広告識別子（同意した場合）<br>
-                        当社の利用目的：Instagram・Facebook 広告の効果測定<br>
+                        送信される情報：アプリのインストール・起動の記録、アプリの利用記録（ゲームの進行・プレイの記録）、アプリ内購入の記録（商品、金額）、端末・接続情報、Facebook・Instagram アプリが提供する広告連携用の識別子、広告識別子（同意した場合）<br>
+                        当社の利用目的：Instagram・Facebook 広告の効果測定と広告の最適化<br>
                         送信先での利用目的：広告効果測定サービスの提供。詳しくは Meta Platforms, Inc. のプライバシーポリシー（https://www.facebook.com/privacy/policy）をご覧ください。</li>
                 </ul>
                 <p id="web">ホームページ（oneintl2025.com/kapaw）では、アクセス統計と広告効果の測定のため、次のツールを利用しています。これらのツールは、Cookie などを使って、端末の種類（スマートフォン・PC）、OS とブラウザ、おおよその地域、流入経路（広告リンクのキャンペーン情報と広告クリックの情報）、ページの閲覧記録、事前登録を完了したかどうかを取得します。携帯電話番号がこれらのツールに送信されることはありません。</p>
