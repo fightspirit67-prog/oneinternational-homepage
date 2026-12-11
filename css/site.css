@@ -58,7 +58,7 @@ img{display:block;max-width:100%}
 .v-copy h2{font-size:clamp(44px,7.6vw,118px);line-height:1.3;font-weight:900;letter-spacing:-.045em}
 .v-copy .ln{display:block;overflow:hidden;padding-top:.5em;margin-top:-.5em}
 /* 글자가 하나씩 위에서 내려옴(줄마다 가려진 틀 안에서) — 12-07 대표 "옆 말고 위에서 아래로" */
-.v-copy .ch{display:inline-block;white-space:pre;transform:translateY(-70%);opacity:0;animation:fall .95s cubic-bezier(.2,.75,.1,1) forwards;animation-delay:calc(var(--d) * 55ms + .1s)}
+.v-copy .ch{display:inline-block;white-space:pre;transform:translateY(-70%);opacity:0;animation:fall 1.25s cubic-bezier(.2,.75,.1,1) forwards;animation-delay:calc(var(--d) * 80ms + .1s)}
 /* 위 줄과 겹치는 자리를 지나며 내려오므로 내려오는 동안 투명했다가 짙어짐 */
 @keyframes fall{0%{transform:translateY(-70%);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
 /* 회사 이름 풀이: 채우기 없이 굵기로만 강조. 나머지 글자는 가늘게, '하나'·'세계'만 굵게. 단어 위에 작은 영문(ONE·INTERNATIONAL) */
@@ -334,22 +334,22 @@ footer{background:#060f24;color:rgba(255,255,255,.55);font-size:14px;padding:56p
 .visual .v-copy{padding:0;grid-column:1;grid-row:1}
 .v-copy h2{font-size:clamp(36px,4.4vw,84px)}
 .v-copy .ln>span{display:inline-block}
-.v-copy h2 .ln,.v-en,.v-line,.v-copy p{transition:translate 1.05s cubic-bezier(.6,0,.2,1)}
+.v-copy h2 .ln,.v-en,.v-line,.v-copy p{transition:translate 1.6s cubic-bezier(.6,0,.2,1)}
 .v-line{width:min(420px,80%);margin:36px 0 26px;transform-origin:left}
-.v-en{animation-delay:5.2s}
-.v-line{animation-delay:5.45s}
-.v-copy p{animation-delay:5.8s}
-.reel{position:relative;inset:auto;grid-column:2;grid-row:1;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 60px rgba(30,66,129,.35);transition:transform .95s cubic-bezier(.2,1.25,.35,1),opacity .35s}
+.v-en{animation-delay:9.6s}
+.v-line{animation-delay:9.95s}
+.v-copy p{animation-delay:10.4s}
+.reel{position:relative;inset:auto;grid-column:2;grid-row:1;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 60px rgba(30,66,129,.35);transition:transform 1.6s cubic-bezier(.2,1.12,.35,1),opacity .7s}
 .reel::after{display:none}
 .reel video,.reel video.pw{filter:none}
 .visual.intro .reel{transform:scale(.04);opacity:0}
 /* 빛 알갱이: 흰 속 + 십자 빛 + 밝은 파랑 번짐, '계'로 갈 때는 남색 번짐 */
 .v-spark,.v-ring{position:absolute;left:0;top:0;z-index:4;pointer-events:none;opacity:0}
-.v-spark{width:64px;height:64px;background:radial-gradient(circle,#fff 0 9%,rgba(157,182,227,.9) 16%,rgba(157,182,227,0) 46%);filter:drop-shadow(0 0 10px #9db6e3) drop-shadow(0 0 22px #9db6e3);transition:filter .4s}
+.v-spark{width:104px;height:104px;background:radial-gradient(circle,#fff 0 9%,rgba(157,182,227,.9) 16%,rgba(157,182,227,0) 46%);filter:drop-shadow(0 0 10px #9db6e3) drop-shadow(0 0 22px #9db6e3);transition:filter .4s}
 .v-spark::before,.v-spark::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:100%;transform:translate(-50%,-50%);background:linear-gradient(transparent,#fff 45% 55%,transparent);border-radius:4px}
 .v-spark::after{width:100%;height:4px;background:linear-gradient(90deg,transparent,#fff 45% 55%,transparent)}
 .v-spark.navy{filter:drop-shadow(0 0 10px #9db6e3) drop-shadow(0 0 26px var(--navy)) drop-shadow(0 0 40px var(--navy))}
-.v-ring{width:60px;height:60px;border-radius:50%;border:2px solid #9db6e3;box-shadow:0 0 18px #9db6e3,inset 0 0 12px rgba(157,182,227,.6)}
+.v-ring{width:84px;height:84px;border-radius:50%;border:2px solid #9db6e3;box-shadow:0 0 18px #9db6e3,inset 0 0 12px rgba(157,182,227,.6)}
 @media (max-width:900px){
   .visual{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:36px;padding:calc(var(--gnb-h) + 20px) 20px 120px;text-align:center}
   .visual .v-copy{grid-column:1;grid-row:1}

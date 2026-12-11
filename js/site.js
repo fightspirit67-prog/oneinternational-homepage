@@ -150,21 +150,21 @@ if (reel.length) {
       // '계'의 ㅣ 획 아래 끝 (글자 칸 오른쪽 안 · 아래)
       const [x2, y2] = at(gye, .8, .9);
       // 1) '하' 윗부분에서 빛 알갱이가 커졌다가 작아지며 사라짐 (자리는 그대로)
-      spark.animate([{ transform: pos(x1, y1, 0, 0), opacity: 0 }, { transform: pos(x1, y1, 1.25, 60), opacity: 1, offset: .55 }, { transform: pos(x1, y1, 0, 120), opacity: 0 }],
-        { duration: 1300, easing: 'ease-in-out', fill: 'forwards' });
+      spark.animate([{ transform: pos(x1, y1, 0, 0), opacity: 0 }, { transform: pos(x1, y1, 1.9, 60), opacity: 1, offset: .5 }, { transform: pos(x1, y1, 1.6, 90), opacity: 1, offset: .7 }, { transform: pos(x1, y1, 0, 140), opacity: 0 }],
+        { duration: 2400, easing: 'ease-in-out', fill: 'forwards' });
       // 2) 알갱이가 사라지는 때부터 글자 속 반짝임이 '하'에서 '계'까지 글자를 따라감
       const hr = hero.getBoundingClientRect(), gr = gye.getBoundingClientRect();
       const sFrom = x1 - 80, sTo = gr.right - hr.left + 30;
       setTimeout(() => {
-        hero.animate([{ '--s': sFrom + 'px' }, { '--s': sTo + 'px' }], { duration: 1800, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
-      }, 950);
+        hero.animate([{ '--s': sFrom + 'px' }, { '--s': sTo + 'px' }], { duration: 2800, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
+      }, 1900);
       // 3) 반짝임이 '계'에 닿을 때 ㅣ 아래 끝에서 다시 반짝
       setTimeout(() => {
         spark.classList.add('navy');
-        spark.animate([{ transform: pos(x2, y2, 0, 0), opacity: 0 }, { transform: pos(x2, y2, 1.6, 90), opacity: 1, offset: .4 }, { transform: pos(x2, y2, 2.4, 150), opacity: 1, offset: .6 }, { transform: pos(x2, y2, 0, 225), opacity: 0 }],
-          { duration: 1000, easing: 'ease-out', fill: 'forwards' });
-        ring.animate([{ transform: pos(x2, y2, 0, 0), opacity: 0 }, { transform: pos(x2, y2, .6, 0), opacity: .9, offset: .45 }, { transform: pos(x2, y2, 4, 0), opacity: 0 }], { duration: 1100, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
-      }, 2450);
+        spark.animate([{ transform: pos(x2, y2, 0, 0), opacity: 0 }, { transform: pos(x2, y2, 1.8, 90), opacity: 1, offset: .3 }, { transform: pos(x2, y2, 2.6, 150), opacity: 1, offset: .65 }, { transform: pos(x2, y2, 0, 240), opacity: 0 }],
+          { duration: 2200, easing: 'ease-out', fill: 'forwards' });
+        ring.animate([{ transform: pos(x2, y2, 0, 0), opacity: 0 }, { transform: pos(x2, y2, .6, 0), opacity: .9, offset: .45 }, { transform: pos(x2, y2, 5, 0), opacity: 0 }], { duration: 2400, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+      }, 4300);
       // 4) 그 자리에서 영상을 끌어냄 (영상 칸이 ㅣ 아래 끝에서 커지며 나오고 글자는 제자리로)
       setTimeout(() => {
         // 영상 칸 자리는 offsetLeft/Top으로 잼 (등장 전 작게 줄여 둔 상태라 화면 위 크기로 재면 틀림)
@@ -173,9 +173,9 @@ if (reel.length) {
         hero.classList.remove('intro');
         flipEls.forEach(el => el.style.translate = 'none');
         go(0);
-        setTimeout(() => { hero.getAnimations().forEach(a => a.cancel()); dispatchEvent(new Event('resize')); startLoop(); }, 1300);
-      }, 2950);
-    }, 1350);
+        setTimeout(() => { hero.getAnimations().forEach(a => a.cancel()); dispatchEvent(new Event('resize')); startLoop(); }, 2000);
+      }, 7000);
+    }, 2000);
   };
 
   // 인트로: 문구로 회사를 소개 → 실제 로고 → 화면이 걷히고 첫 슬라이드 시작
