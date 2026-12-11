@@ -200,7 +200,8 @@
         .launch-day span { font-size: 15px; font-weight: 700; color: #5a3215; line-height: 1.35; text-align: left; }
         .final-box .launch-cta { display: inline-block; margin-top: 4px; }
         /* 출시 뒤 (2026-11-26 대표 "홈페이지 고쳐"): 사전등록 번호 칸·보상 안내는 내리고 스토어 단추만 — 광고로 온 사람이 처음 보는 게 번호 칸이면 안 됨 */
-        .launched .prereg, .launched .reward-items, .launched .or-store, .launched .reward-note, .launched .set-show { display: none; }
+        .launched .prereg, .launched .or-store, .launched .reward-note { display: none; }
+        /* 12-12 대표 "이미 들어온 사람들도 1.1 나올 때는 지급": 출시 뒤에도 선물(간식·보석·오크나무 축제)과 스킨 소개는 보임 */
         .launched .reward-box .stores { margin: 6px 0 4px; }
         .launched .reward-box .store img { height: 56px; }
 
@@ -460,7 +461,7 @@
                 <div class="sec-head reveal">
                     <span class="tag">GAME MODE</span>
                     <h2>게임 모드</h2>
-                    <p>실시간 대전 · 모험 · 퍼즐 · 도전 탑</p>
+                    <p>실시간 대전 · 모험 · 퍼즐</p>
                 </div>
                 <div class="mode-tabs" data-mode-tabs></div>
                 <div class="mode-view reveal">
@@ -538,10 +539,12 @@
             // launchAt(한국 시각)이 지나면 저절로 스토어 단추로 바뀜. 공개가 늦어지면 launchAt을 미루고, 일찍 열면 launched: true
             launchAt: '2026-11-26T10:00:00+09:00',
             launched: false,
-            // 사전등록 보상 (2026-10-23 사용자 확정: 보석 300 + 사전등록 한정 '오크나무 축제' 세트 — 출시 기간 접속자 전원 우편)
+            // 선물 (12-12 대표: 간식(호감도 2단계까지) + 보석 + 오크나무 축제, 한·일 같음 — 1.1 업데이트 뒤 새로 온 사람·이미 있는 사람 모두 우편)
+            //   간식 10개 = 호감도 100(2단계) ÷ 간식 1개 10. 옛 사전등록 보상(보석 300 + 오크나무 축제)은 문자 코드로 따로 받은 사람도 이 선물은 또 받음
             rewards: [
-                { img: 'img/gem_pouch.webp', name: '보석 300개', sub: '사전등록 보상' },
-                { img: 'img/reward_party.webp', name: '오크나무 축제 세트', sub: '사전등록 한정 스킨' }
+                { img: 'img/snack.webp', name: '간식 10개', sub: '호감도 2단계까지' },
+                { img: 'img/gem_pouch.webp', name: '보석 300개', sub: '선물' },
+                { img: 'img/reward_party.webp', name: '오크나무 축제 세트', sub: '한정 스킨' }
             ],
             // 방문 분석 (2026-11-15 대표: 폰/PC·유입 경로를 알고 광고별 사전등록을 비교). 비어 있으면 그 도구는 안 불러옴.
             //   gaId = Google Analytics 측정 ID (G-로 시작, kapaw-prod 웹 앱) — 사전등록 완료 'preregister_phone'을 주요 이벤트로 → Google Ads 전환으로 가져옴
@@ -632,8 +635,8 @@
         var MODES = [
             { name: '실시간 대전', img: 'img/mode_battle.webp', title: '3:3 실시간 대전', desc: '캐릭터 3명으로 팀을 짜서 상대 팀과 실시간으로 겨룹니다. 친구와는 1:1로 대전할 수 있습니다.' },
             { name: '모험', img: 'img/mode_map.webp', title: '모험 100 스테이지', desc: '당근밭부터 하늘 궁전까지 100개 스테이지. 쉬움·보통·어려움 세 난이도에, 지역마다 새로운 장치와 보스가 등장합니다.' },
-            { name: '퍼즐', img: 'img/mode_puzzle.webp', title: '퍼즐', desc: '정해진 턴 안에 목표를 달성하는 180개의 퍼즐. 오늘의 퍼즐은 매일 바뀝니다.' },
-            { name: '도전 탑', img: 'img/mode_tower.webp', title: '도전 탑', desc: '한 층씩 올라가 주간 순위에 도전합니다. 5층마다 보스가 기다립니다.' }
+            { name: '퍼즐', img: 'img/mode_puzzle.webp', title: '퍼즐', desc: '정해진 턴 안에 목표를 달성하는 180개의 퍼즐. 오늘의 퍼즐은 매일 바뀝니다.' }
+            // 도전 탑은 게임에서 닫힘·준비 중(1.1.0 TowerScreen.Closed) → 빼 둠 (12-11 대표 "폐기하거나 멈춰있는 것들은 같이 바꿔")
         ];
 
         // 광고 링크의 utm_* 를 Play 설치 기록(referrer)으로 넘김 → Play 콘솔 '획득 보고서'에서 광고별로 봄
@@ -700,9 +703,10 @@
             document.querySelector('.hero .btn.big').textContent = '지금 다운로드';
             document.querySelector('.sticky-cta .btn').textContent = '지금 다운로드';
             var rHead = document.querySelector('#reward .sec-head');
-            rHead.querySelector('.tag').textContent = 'DOWNLOAD';
-            rHead.querySelector('h2').textContent = '다운로드';
-            rHead.querySelector('p').textContent = 'Google Play · App Store에서 무료로 받을 수 있습니다.';
+            rHead.querySelector('.tag').textContent = 'GIFT';
+            rHead.querySelector('h2').textContent = '지금 시작하면';
+            rHead.querySelector('p').textContent = '게임 우편함으로 받을 수 있어요. Google Play · App Store 무료 다운로드';
+            document.querySelector('.set-show h3').innerHTML = '선물 스킨 <span>「오크나무 축제」</span>';
             var fin = document.querySelector('.final-box');
             fin.querySelector('h2').textContent = '지금 다운로드';
             fin.querySelector('p').textContent = 'Google Play · App Store 무료 다운로드';
