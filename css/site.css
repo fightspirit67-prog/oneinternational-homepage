@@ -336,19 +336,17 @@ footer{background:#060f24;color:rgba(255,255,255,.55);font-size:14px;padding:56p
 .v-copy .ln>span{display:inline-block}
 .v-copy h2 .ln,.v-en,.v-line,.v-copy p{transition:translate 1.6s cubic-bezier(.6,0,.2,1)}
 .v-line{width:min(420px,80%);margin:36px 0 26px;transform-origin:left}
-.v-en{animation-delay:9.6s}
-.v-line{animation-delay:9.95s}
-.v-copy p{animation-delay:10.4s}
+.v-en{animation-delay:11.1s}
+.v-line{animation-delay:11.45s}
+.v-copy p{animation-delay:11.9s}
 .reel{position:relative;inset:auto;grid-column:2;grid-row:1;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 60px rgba(30,66,129,.35);transition:transform 1.6s cubic-bezier(.2,1.12,.35,1),opacity .7s}
 .reel::after{display:none}
 .reel video,.reel video.pw{filter:none}
 .visual.intro .reel{transform:scale(.04);opacity:0}
-/* 빛 알갱이: 흰 속 + 십자 빛 + 밝은 파랑 번짐, '계'로 갈 때는 남색 번짐 */
+/* 빛 알갱이: Gemini로 만든 빛 그림(검은 바탕)을 화면 합성(screen)으로 얹어 검은 부분은 안 보이고 빛만 남음, '계'로 갈 때는 남색 번짐 그림 (12-12 대표 "선몇개랑 jpg로 만든티가 나는데") */
 .v-spark,.v-ring{position:absolute;left:0;top:0;z-index:4;pointer-events:none;opacity:0}
-.v-spark{width:104px;height:104px;background:radial-gradient(circle,#fff 0 9%,rgba(157,182,227,.9) 16%,rgba(157,182,227,0) 46%);filter:drop-shadow(0 0 10px #9db6e3) drop-shadow(0 0 22px #9db6e3);transition:filter .4s}
-.v-spark::before,.v-spark::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:100%;transform:translate(-50%,-50%);background:linear-gradient(transparent,#fff 45% 55%,transparent);border-radius:4px}
-.v-spark::after{width:100%;height:4px;background:linear-gradient(90deg,transparent,#fff 45% 55%,transparent)}
-.v-spark.navy{filter:drop-shadow(0 0 10px #9db6e3) drop-shadow(0 0 26px var(--navy)) drop-shadow(0 0 40px var(--navy))}
+.v-spark{width:clamp(120px,9.5vw,170px);height:clamp(120px,9.5vw,170px);background:url(../images/hero/spark.webp) center/contain no-repeat;mix-blend-mode:screen}
+.v-spark.navy{background-image:url(../images/hero/spark_navy.webp)}
 .v-ring{width:84px;height:84px;border-radius:50%;border:2px solid #9db6e3;box-shadow:0 0 18px #9db6e3,inset 0 0 12px rgba(157,182,227,.6)}
 @media (max-width:900px){
   .visual{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:36px;padding:calc(var(--gnb-h) + 20px) 20px 120px;text-align:center}

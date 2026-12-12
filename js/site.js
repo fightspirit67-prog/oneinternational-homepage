@@ -139,7 +139,7 @@ if (reel.length) {
       go(0); return;
     }
     prep();
-    const spark = hero.querySelector('.v-spark'), ring = hero.querySelector('.v-ring');
+    const spark = hero.querySelector('.v-spark');
     const keys = [...copy.querySelectorAll('.key .ch')];
     const at = (el, fx, fy) => { const r = el.getBoundingClientRect(), h = hero.getBoundingClientRect(); return [r.left - h.left + r.width * fx, r.top - h.top + r.height * fy]; };
     const pos = (x, y, sc, rot) => `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${sc}) rotate(${rot}deg)`;
@@ -149,22 +149,33 @@ if (reel.length) {
       const [x1, y1] = at(ha, .35, .1);
       // '계'의 ㅣ 획 아래 끝 (글자 칸 오른쪽 안 · 아래)
       const [x2, y2] = at(gye, .8, .9);
-      // 1) '하' 윗부분에서 빛 알갱이가 커졌다가 작아지며 사라짐 (자리는 그대로)
-      spark.animate([{ transform: pos(x1, y1, 0, 0), opacity: 0 }, { transform: pos(x1, y1, 1.9, 60), opacity: 1, offset: .5 }, { transform: pos(x1, y1, 1.6, 90), opacity: 1, offset: .7 }, { transform: pos(x1, y1, 0, 140), opacity: 0 }],
-        { duration: 2400, easing: 'ease-in-out', fill: 'forwards' });
+      // 1) '하' 윗부분에서 빛 알갱이가 처음부터 크게 켜져 한동안 머물다 사라짐 (자리는 그대로)
+      // 12-12 대표 "처음시작은 존나게 작고" — 전에는 0에서 시작해 판 전체에 ease-in-out을 걸어 첫 1초 넘게 작았음 → 0.45초 만에 가장 크게, 2초 머묾
+      spark.animate([
+        { transform: pos(x1, y1, .9, 0), opacity: 0, easing: 'ease-out' },
+        { transform: pos(x1, y1, 2.4, 30), opacity: 1, offset: .15, easing: 'ease-in-out' },
+        { transform: pos(x1, y1, 2.2, 80), opacity: 1, offset: .7, easing: 'ease-in' },
+        { transform: pos(x1, y1, 0, 130), opacity: 0 }],
+        { duration: 3000, fill: 'forwards' });
       // 2) 알갱이가 사라지는 때부터 글자 속 반짝임이 '하'에서 '계'까지 글자를 따라감
       const hr = hero.getBoundingClientRect(), gr = gye.getBoundingClientRect();
       const sFrom = x1 - 80, sTo = gr.right - hr.left + 30;
       setTimeout(() => {
         hero.animate([{ '--s': sFrom + 'px' }, { '--s': sTo + 'px' }], { duration: 2800, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
-      }, 1900);
+      }, 2400);
       // 3) 반짝임이 '계'에 닿을 때 ㅣ 아래 끝에서 다시 반짝
       setTimeout(() => {
         spark.classList.add('navy');
-        spark.animate([{ transform: pos(x2, y2, 0, 0), opacity: 0 }, { transform: pos(x2, y2, 1.8, 90), opacity: 1, offset: .3 }, { transform: pos(x2, y2, 2.6, 150), opacity: 1, offset: .65 }, { transform: pos(x2, y2, 0, 240), opacity: 0 }],
-          { duration: 2200, easing: 'ease-out', fill: 'forwards' });
-        ring.animate([{ transform: pos(x2, y2, 0, 0), opacity: 0 }, { transform: pos(x2, y2, .6, 0), opacity: .9, offset: .45 }, { transform: pos(x2, y2, 5, 0), opacity: 0 }], { duration: 2400, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
-      }, 4300);
+        // 12-12 대표 "계자로 갓을때는 존나빠르게 사라지네" — 전에는 가장 커진 뒤 바로 줄어들기 시작했음 → 크게 켜진 채 약 2초 머물고 0.7초에 걸쳐 사라짐
+        spark.animate([
+          { transform: pos(x2, y2, .9, 0), opacity: 0, easing: 'ease-out' },
+          { transform: pos(x2, y2, 2.6, 60), opacity: 1, offset: .14, easing: 'ease-in-out' },
+          { transform: pos(x2, y2, 3, 120), opacity: 1, offset: .45, easing: 'ease-in-out' },
+          { transform: pos(x2, y2, 2.7, 170), opacity: 1, offset: .78, easing: 'ease-in' },
+          { transform: pos(x2, y2, 0, 240), opacity: 0 }],
+          { duration: 3200, fill: 'forwards' });
+        // 둥근 선 고리(.v-ring)는 12-12 대표 "선몇개랑 … 만든티"로 뺌 — 빛 그림만 씀
+      }, 4800);
       // 4) 그 자리에서 영상을 끌어냄 (영상 칸이 ㅣ 아래 끝에서 커지며 나오고 글자는 제자리로)
       setTimeout(() => {
         // 영상 칸 자리는 offsetLeft/Top으로 잼 (등장 전 작게 줄여 둔 상태라 화면 위 크기로 재면 틀림)
@@ -174,7 +185,7 @@ if (reel.length) {
         flipEls.forEach(el => el.style.translate = 'none');
         go(0);
         setTimeout(() => { hero.getAnimations().forEach(a => a.cancel()); dispatchEvent(new Event('resize')); startLoop(); }, 2000);
-      }, 7000);
+      }, 8500);
     }, 2000);
   };
 
