@@ -141,21 +141,28 @@ if (reel.length) {
     prep();
     const spark = hero.querySelector('.v-spark');
     const keys = [...copy.querySelectorAll('.key .ch')];
-    const at = (el, fx, fy) => { const r = el.getBoundingClientRect(), h = hero.getBoundingClientRect(); return [r.left - h.left + r.width * fx, r.top - h.top + r.height * fy]; };
+    // 글자 자리: 떨어지는 중인 글자는 떨어진 뒤 자리로 잼 (전에는 덜 떨어진 자리를 재 불빛이 글자 위 빈 곳에 떴음 — 12-12 대표 "따로노는데")
+    const at = (el, fx, fy) => { const r = el.getBoundingClientRect(), h = hero.getBoundingClientRect(), t = getComputedStyle(el).transform, dy = t && t !== 'none' ? new DOMMatrix(t).m42 : 0; return [r.left - h.left + r.width * fx, r.top - dy - h.top + r.height * fy]; };
     const pos = (x, y, sc, rot) => `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${sc}) rotate(${rot}deg)`;
-    setTimeout(() => {
-      dispatchEvent(new Event('resize')); // 빛줄기 글자 자리(--x)를 지금 자리로
+    // 글자 자체가 빛나는 정도 (불빛과 같은 박자로 — 12-12 대표 "따로노는데": 전에는 빛 그림만 글자 위에 떠 있고 글자는 그대로였음)
+    const glow = a => `drop-shadow(0 0 ${Math.round(22 * a)}px rgba(157,182,227,${(.9 * a).toFixed(2)}))`;
+    setTimeout(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      dispatchEvent(new Event('resize')); // 빛줄기 글자 자리(--x)를 지금 자리로 (글꼴을 다 받은 뒤 재야 글자 자리와 불빛 자리가 어긋나지 않음)
       const ha = keys[0], gye = keys[keys.length - 1];
-      const [x1, y1] = at(ha, .35, .1);
+      const [x1, y1] = at(ha, .3, .32); // 'ㅎ' 윗부분 획 위 (글자 칸 위 끝이면 불빛 대부분이 글자 위 빈 곳에 뜸)
       // '계'의 ㅣ 획 아래 끝 (글자 칸 오른쪽 안 · 아래)
       const [x2, y2] = at(gye, .8, .9);
-      // 1) '하' 윗부분에서 빛 알갱이가 처음부터 크게 켜져 한동안 머물다 사라짐 (자리는 그대로)
-      // 12-12 대표 "처음시작은 존나게 작고" — 전에는 0에서 시작해 판 전체에 ease-in-out을 걸어 첫 1초 넘게 작았음 → 0.45초 만에 가장 크게, 2초 머묾
+      // 1) '하' 윗부분에서 빛 알갱이가 점점 밝아지며 커지고, '하' 글자도 같이 빛남 → 한동안 머물다 같이 사라짐 (자리는 그대로)
+      // 12-12 대표 "점차밝아지는것도아니고 따로노는데" — 전에는 0.45초 만에 다 켜지고(툭 나타남) 130도 돌아 글자와 따로 도는 그림처럼 보였음
+      // → 1초 동안 어둡게 시작해 천천히 밝아짐(ease-in), 도는 것은 20도 안쪽, 글자 빛과 같은 키프레임
       spark.animate([
-        { transform: pos(x1, y1, .9, 0), opacity: 0, easing: 'ease-out' },
-        { transform: pos(x1, y1, 2.4, 30), opacity: 1, offset: .15, easing: 'ease-in-out' },
-        { transform: pos(x1, y1, 2.2, 80), opacity: 1, offset: .7, easing: 'ease-in' },
-        { transform: pos(x1, y1, 0, 130), opacity: 0 }],
+        { transform: pos(x1, y1, 1, 0), opacity: 0, easing: 'ease-in' },
+        { transform: pos(x1, y1, 1.7, 8), opacity: 1, offset: .34, easing: 'ease-in-out' },
+        { transform: pos(x1, y1, 1.6, 14), opacity: 1, offset: .72, easing: 'ease-in' },
+        { transform: pos(x1, y1, .3, 20), opacity: 0 }],
+        { duration: 3000, fill: 'forwards' });
+      ha.animate([
+        { filter: glow(0), easing: 'ease-in' }, { filter: glow(1), offset: .34 }, { filter: glow(1), offset: .72, easing: 'ease-in' }, { filter: glow(0) }],
         { duration: 3000, fill: 'forwards' });
       // 2) 알갱이가 사라지는 때부터 글자 속 반짝임이 '하'에서 '계'까지 글자를 따라감
       const hr = hero.getBoundingClientRect(), gr = gye.getBoundingClientRect();
@@ -166,13 +173,17 @@ if (reel.length) {
       // 3) 반짝임이 '계'에 닿을 때 ㅣ 아래 끝에서 다시 반짝
       setTimeout(() => {
         spark.classList.add('navy');
-        // 12-12 대표 "계자로 갓을때는 존나빠르게 사라지네" — 전에는 가장 커진 뒤 바로 줄어들기 시작했음 → 크게 켜진 채 약 2초 머물고 0.7초에 걸쳐 사라짐
+        // 12-12 대표 "계자로 갓을때는 존나빠르게 사라지네" — 크게 켜진 채 약 2초 머물고 0.7초에 걸쳐 사라짐
+        // 12-12 대표 "점차밝아지는것도아니고 따로노는데" → '하'와 같이 0.9초 동안 천천히 밝아지고, '계' 글자도 같은 박자로 빛남, 도는 것 20도 안쪽
         spark.animate([
-          { transform: pos(x2, y2, .9, 0), opacity: 0, easing: 'ease-out' },
-          { transform: pos(x2, y2, 2.6, 60), opacity: 1, offset: .14, easing: 'ease-in-out' },
-          { transform: pos(x2, y2, 3, 120), opacity: 1, offset: .45, easing: 'ease-in-out' },
-          { transform: pos(x2, y2, 2.7, 170), opacity: 1, offset: .78, easing: 'ease-in' },
-          { transform: pos(x2, y2, 0, 240), opacity: 0 }],
+          { transform: pos(x2, y2, 1.1, 0), opacity: 0, easing: 'ease-in' },
+          { transform: pos(x2, y2, 1.8, 6), opacity: 1, offset: .28, easing: 'ease-in-out' },
+          { transform: pos(x2, y2, 2, 12), opacity: 1, offset: .5, easing: 'ease-in-out' },
+          { transform: pos(x2, y2, 1.9, 16), opacity: 1, offset: .78, easing: 'ease-in' },
+          { transform: pos(x2, y2, .3, 20), opacity: 0 }],
+          { duration: 3200, fill: 'forwards' });
+        gye.animate([
+          { filter: glow(0), easing: 'ease-in' }, { filter: glow(1), offset: .28 }, { filter: glow(1), offset: .78, easing: 'ease-in' }, { filter: glow(0) }],
           { duration: 3200, fill: 'forwards' });
         // 둥근 선 고리(.v-ring)는 12-12 대표 "선몇개랑 … 만든티"로 뺌 — 빛 그림만 씀
       }, 4800);
@@ -184,9 +195,9 @@ if (reel.length) {
         hero.classList.remove('intro');
         flipEls.forEach(el => el.style.translate = 'none');
         go(0);
-        setTimeout(() => { hero.getAnimations().forEach(a => a.cancel()); dispatchEvent(new Event('resize')); startLoop(); }, 2000);
+        setTimeout(() => { hero.getAnimations({ subtree: true }).filter(a => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition)).forEach(a => a.cancel()); dispatchEvent(new Event('resize')); startLoop(); }, 2000);
       }, 8500);
-    }, 2000);
+    }), 2000);
   };
 
   // 인트로: 문구로 회사를 소개 → 실제 로고 → 화면이 걷히고 첫 슬라이드 시작
