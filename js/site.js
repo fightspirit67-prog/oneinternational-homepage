@@ -159,26 +159,27 @@ if (reel.length) {
     setTimeout(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
       dispatchEvent(new Event('resize')); // 빛줄기 글자 자리(--x)를 지금 자리로 (글꼴을 다 받은 뒤 재야 글자 자리와 불빛 자리가 어긋나지 않음)
       const ha = keys[0], gye = keys[keys.length - 1];
-      const [x1, y1] = at(ha, .3, .32); // 'ㅎ' 윗부분 획 위 (글자 칸 위 끝이면 불빛 대부분이 글자 위 빈 곳에 뜸)
+      const [x1, y1] = at(ha, .107, .287); // 'ㅎ' 가로획 왼쪽 끝 (12-13 대표 "ㅗ이부분에서 좌측끝" — Noto Sans KR 900 글꼴을 그려 잰 획 끝 자리)
       // '계'의 ㅣ 획 아래 끝 (글자 칸 오른쪽 안 · 아래)
-      const [x2, y2] = at(gye, .8, .9);
+      const [x2, y2] = at(gye, .818, 1.022); // '계' 오른쪽 ㅣ 획 맨 아래 끝 (같은 방법으로 잼, 획 끝이 글자 칸보다 조금 아래)
       // 1) '하' 윗부분에서 빛 알갱이가 점점 밝아지며 커지고, '하' 글자도 같이 빛남 → 한동안 머물다 같이 사라짐 (자리는 그대로)
       // 12-12 대표 "점차밝아지는것도아니고 따로노는데" — 전에는 0.45초 만에 다 켜지고(툭 나타남) 130도 돌아 글자와 따로 도는 그림처럼 보였음
       // → 1초 동안 어둡게 시작해 천천히 밝아짐(ease-in), 도는 것은 20도 안쪽, 글자 빛과 같은 키프레임
       // 12-13 대표 "이번엔너무느림" → 0.5초 안에 밝아짐(처음에 빨리 오르고 끝에서 부드럽게 ease-out)
+      // 12-13 대표 "속도도 지금 좀 느려 조금더 줄이는거로" → 전체 약 0.7배: '하' 3.0→2.2초(0.4초에 다 밝음), 빛줄기 2.4초 뒤→1.7초 뒤·2.8→2.0초, '계' 4.8초→3.4초·3.2→2.4초, 영상 8.5초→6.0초
       spark.animate([
         { transform: pos(x1, y1, 1, 0), opacity: 0, easing: 'ease-out' },
-        { transform: pos(x1, y1, 1.7, 8), opacity: 1, offset: .17, easing: 'ease-in-out' },
+        { transform: pos(x1, y1, 1.7, 8), opacity: 1, offset: .18, easing: 'ease-in-out' },
         { transform: pos(x1, y1, 1.6, 14), opacity: 1, offset: .72, easing: 'ease-in' },
         { transform: pos(x1, y1, .3, 20), opacity: 0 }],
-        { duration: 3000, fill: 'forwards' });
-      glowBehind(ha, [{ a: 0, easing: 'ease-out' }, { a: 1, offset: .17 }, { a: 1, offset: .72, easing: 'ease-in' }, { a: 0 }], { duration: 3000 });
+        { duration: 2200, fill: 'forwards' });
+      glowBehind(ha, [{ a: 0, easing: 'ease-out' }, { a: 1, offset: .18 }, { a: 1, offset: .72, easing: 'ease-in' }, { a: 0 }], { duration: 2200 });
       // 2) 알갱이가 사라지는 때부터 글자 속 반짝임이 '하'에서 '계'까지 글자를 따라감
       const hr = hero.getBoundingClientRect(), gr = gye.getBoundingClientRect();
       const sFrom = x1 - 80, sTo = gr.right - hr.left + 30;
       setTimeout(() => {
-        hero.animate([{ '--s': sFrom + 'px' }, { '--s': sTo + 'px' }], { duration: 2800, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
-      }, 2400);
+        hero.animate([{ '--s': sFrom + 'px' }, { '--s': sTo + 'px' }], { duration: 2000, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
+      }, 1700);
       // 3) 반짝임이 '계'에 닿을 때 ㅣ 아래 끝에서 다시 반짝
       setTimeout(() => {
         spark.classList.add('navy');
@@ -186,14 +187,14 @@ if (reel.length) {
         // 12-12 대표 "점차밝아지는것도아니고 따로노는데" → '하'와 같이 0.9초 동안 천천히 밝아지고, '계' 글자도 같은 박자로 빛남, 도는 것 20도 안쪽
         spark.animate([
           { transform: pos(x2, y2, 1.1, 0), opacity: 0, easing: 'ease-out' },
-          { transform: pos(x2, y2, 1.8, 6), opacity: 1, offset: .16, easing: 'ease-in-out' },
+          { transform: pos(x2, y2, 1.8, 6), opacity: 1, offset: .17, easing: 'ease-in-out' },
           { transform: pos(x2, y2, 2, 12), opacity: 1, offset: .5, easing: 'ease-in-out' },
           { transform: pos(x2, y2, 1.9, 16), opacity: 1, offset: .78, easing: 'ease-in' },
           { transform: pos(x2, y2, .3, 20), opacity: 0 }],
-          { duration: 3200, fill: 'forwards' });
-        glowBehind(gye, [{ a: 0, easing: 'ease-out' }, { a: 1, offset: .16 }, { a: 1, offset: .78, easing: 'ease-in' }, { a: 0 }], { duration: 3200 });
+          { duration: 2400, fill: 'forwards' });
+        glowBehind(gye, [{ a: 0, easing: 'ease-out' }, { a: 1, offset: .17 }, { a: 1, offset: .78, easing: 'ease-in' }, { a: 0 }], { duration: 2400 });
         // 둥근 선 고리(.v-ring)는 12-12 대표 "선몇개랑 … 만든티"로 뺌 — 빛 그림만 씀
-      }, 4800);
+      }, 3400);
       // 4) 그 자리에서 영상을 끌어냄 (영상 칸이 ㅣ 아래 끝에서 커지며 나오고 글자는 제자리로)
       setTimeout(() => {
         // 영상 칸 자리는 offsetLeft/Top으로 잼 (등장 전 작게 줄여 둔 상태라 화면 위 크기로 재면 틀림)
@@ -203,7 +204,7 @@ if (reel.length) {
         flipEls.forEach(el => el.style.translate = 'none');
         go(0);
         setTimeout(() => { hero.getAnimations({ subtree: true }).filter(a => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition)).forEach(a => a.cancel()); dispatchEvent(new Event('resize')); startLoop(); }, 2000);
-      }, 8500);
+      }, 6000);
     }), 2000);
   };
 
