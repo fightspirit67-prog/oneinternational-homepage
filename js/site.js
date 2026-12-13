@@ -145,7 +145,17 @@ if (reel.length) {
     const at = (el, fx, fy) => { const r = el.getBoundingClientRect(), h = hero.getBoundingClientRect(), t = getComputedStyle(el).transform, dy = t && t !== 'none' ? new DOMMatrix(t).m42 : 0; return [r.left - h.left + r.width * fx, r.top - dy - h.top + r.height * fy]; };
     const pos = (x, y, sc, rot) => `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${sc}) rotate(${rot}deg)`;
     // 글자 자체가 빛나는 정도 (불빛과 같은 박자로 — 12-12 대표 "따로노는데": 전에는 빛 그림만 글자 위에 떠 있고 글자는 그대로였음)
-    const glow = a => `drop-shadow(0 0 ${Math.round(22 * a)}px rgba(157,182,227,${(.9 * a).toFixed(2)}))`;
+    // 12-13 대표 "지금도그러잖아" — 글자 칸에 filter를 걸면 글자 속 반짝임(background-clip:text)이 풀려 글자 칸 네모가 드러났음
+    // → 글자 자체는 건드리지 않고, 같은 글자를 바탕 없는 투명 글씨로 바로 뒤에 깔아 그 그림자로만 빛을 냄
+    const glow = a => `0 0 ${Math.round(22 * a)}px rgba(157,182,227,${(.9 * a).toFixed(2)}), 0 0 ${Math.round(8 * a)}px rgba(255,255,255,${(.6 * a).toFixed(2)})`;
+    const glowBehind = (ch, frames, timing) => {
+      const g = document.createElement('span');
+      g.textContent = ch.textContent;
+      g.setAttribute('aria-hidden', 'true');
+      Object.assign(g.style, { position: 'absolute', left: ch.offsetLeft + 'px', top: ch.offsetTop + 'px', width: ch.offsetWidth + 'px', height: ch.offsetHeight + 'px', padding: '0 .08em', boxSizing: 'border-box', whiteSpace: 'pre', color: 'transparent', pointerEvents: 'none' });
+      ch.before(g);
+      g.animate(frames.map(f => ({ ...f, textShadow: glow(f.a) })).map(({ a, ...f }) => f), timing).onfinish = () => g.remove();
+    };
     setTimeout(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
       dispatchEvent(new Event('resize')); // 빛줄기 글자 자리(--x)를 지금 자리로 (글꼴을 다 받은 뒤 재야 글자 자리와 불빛 자리가 어긋나지 않음)
       const ha = keys[0], gye = keys[keys.length - 1];
@@ -162,9 +172,7 @@ if (reel.length) {
         { transform: pos(x1, y1, 1.6, 14), opacity: 1, offset: .72, easing: 'ease-in' },
         { transform: pos(x1, y1, .3, 20), opacity: 0 }],
         { duration: 3000, fill: 'forwards' });
-      ha.animate([
-        { filter: glow(0), easing: 'ease-out' }, { filter: glow(1), offset: .17 }, { filter: glow(1), offset: .72, easing: 'ease-in' }, { filter: glow(0) }],
-        { duration: 3000, fill: 'forwards' });
+      glowBehind(ha, [{ a: 0, easing: 'ease-out' }, { a: 1, offset: .17 }, { a: 1, offset: .72, easing: 'ease-in' }, { a: 0 }], { duration: 3000 });
       // 2) 알갱이가 사라지는 때부터 글자 속 반짝임이 '하'에서 '계'까지 글자를 따라감
       const hr = hero.getBoundingClientRect(), gr = gye.getBoundingClientRect();
       const sFrom = x1 - 80, sTo = gr.right - hr.left + 30;
@@ -183,9 +191,7 @@ if (reel.length) {
           { transform: pos(x2, y2, 1.9, 16), opacity: 1, offset: .78, easing: 'ease-in' },
           { transform: pos(x2, y2, .3, 20), opacity: 0 }],
           { duration: 3200, fill: 'forwards' });
-        gye.animate([
-          { filter: glow(0), easing: 'ease-out' }, { filter: glow(1), offset: .16 }, { filter: glow(1), offset: .78, easing: 'ease-in' }, { filter: glow(0) }],
-          { duration: 3200, fill: 'forwards' });
+        glowBehind(gye, [{ a: 0, easing: 'ease-out' }, { a: 1, offset: .16 }, { a: 1, offset: .78, easing: 'ease-in' }, { a: 0 }], { duration: 3200 });
         // 둥근 선 고리(.v-ring)는 12-12 대표 "선몇개랑 … 만든티"로 뺌 — 빛 그림만 씀
       }, 4800);
       // 4) 그 자리에서 영상을 끌어냄 (영상 칸이 ㅣ 아래 끝에서 커지며 나오고 글자는 제자리로)
