@@ -155,14 +155,15 @@ if (reel.length) {
       // 1) '하' 윗부분에서 빛 알갱이가 점점 밝아지며 커지고, '하' 글자도 같이 빛남 → 한동안 머물다 같이 사라짐 (자리는 그대로)
       // 12-12 대표 "점차밝아지는것도아니고 따로노는데" — 전에는 0.45초 만에 다 켜지고(툭 나타남) 130도 돌아 글자와 따로 도는 그림처럼 보였음
       // → 1초 동안 어둡게 시작해 천천히 밝아짐(ease-in), 도는 것은 20도 안쪽, 글자 빛과 같은 키프레임
+      // 12-13 대표 "이번엔너무느림" → 0.5초 안에 밝아짐(처음에 빨리 오르고 끝에서 부드럽게 ease-out)
       spark.animate([
-        { transform: pos(x1, y1, 1, 0), opacity: 0, easing: 'ease-in' },
-        { transform: pos(x1, y1, 1.7, 8), opacity: 1, offset: .34, easing: 'ease-in-out' },
+        { transform: pos(x1, y1, 1, 0), opacity: 0, easing: 'ease-out' },
+        { transform: pos(x1, y1, 1.7, 8), opacity: 1, offset: .17, easing: 'ease-in-out' },
         { transform: pos(x1, y1, 1.6, 14), opacity: 1, offset: .72, easing: 'ease-in' },
         { transform: pos(x1, y1, .3, 20), opacity: 0 }],
         { duration: 3000, fill: 'forwards' });
       ha.animate([
-        { filter: glow(0), easing: 'ease-in' }, { filter: glow(1), offset: .34 }, { filter: glow(1), offset: .72, easing: 'ease-in' }, { filter: glow(0) }],
+        { filter: glow(0), easing: 'ease-out' }, { filter: glow(1), offset: .17 }, { filter: glow(1), offset: .72, easing: 'ease-in' }, { filter: glow(0) }],
         { duration: 3000, fill: 'forwards' });
       // 2) 알갱이가 사라지는 때부터 글자 속 반짝임이 '하'에서 '계'까지 글자를 따라감
       const hr = hero.getBoundingClientRect(), gr = gye.getBoundingClientRect();
@@ -176,14 +177,14 @@ if (reel.length) {
         // 12-12 대표 "계자로 갓을때는 존나빠르게 사라지네" — 크게 켜진 채 약 2초 머물고 0.7초에 걸쳐 사라짐
         // 12-12 대표 "점차밝아지는것도아니고 따로노는데" → '하'와 같이 0.9초 동안 천천히 밝아지고, '계' 글자도 같은 박자로 빛남, 도는 것 20도 안쪽
         spark.animate([
-          { transform: pos(x2, y2, 1.1, 0), opacity: 0, easing: 'ease-in' },
-          { transform: pos(x2, y2, 1.8, 6), opacity: 1, offset: .28, easing: 'ease-in-out' },
+          { transform: pos(x2, y2, 1.1, 0), opacity: 0, easing: 'ease-out' },
+          { transform: pos(x2, y2, 1.8, 6), opacity: 1, offset: .16, easing: 'ease-in-out' },
           { transform: pos(x2, y2, 2, 12), opacity: 1, offset: .5, easing: 'ease-in-out' },
           { transform: pos(x2, y2, 1.9, 16), opacity: 1, offset: .78, easing: 'ease-in' },
           { transform: pos(x2, y2, .3, 20), opacity: 0 }],
           { duration: 3200, fill: 'forwards' });
         gye.animate([
-          { filter: glow(0), easing: 'ease-in' }, { filter: glow(1), offset: .28 }, { filter: glow(1), offset: .78, easing: 'ease-in' }, { filter: glow(0) }],
+          { filter: glow(0), easing: 'ease-out' }, { filter: glow(1), offset: .16 }, { filter: glow(1), offset: .78, easing: 'ease-in' }, { filter: glow(0) }],
           { duration: 3200, fill: 'forwards' });
         // 둥근 선 고리(.v-ring)는 12-12 대표 "선몇개랑 … 만든티"로 뺌 — 빛 그림만 씀
       }, 4800);
