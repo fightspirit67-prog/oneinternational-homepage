@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <!-- カパウ 日本向け紹介・ダウンロードページ (2026-12-01 草案、2026-12-29 代表決定「事前登録はしない — 承認後すぐ販売」でダウンロードページに書き直し・未公開): 韓国版 kapaw/index.html と同じ構成・色・画像で日本語にしたもの。
+         個人情報は受け取らない。特典 (2026-12-29 代表決定): 1.1 アプリの全員に — 「オークの木のお祭り」セット（テーマ＋バトルスキン）は初回起動時に使えるように、ジェム300個・おやつ10個はゲーム内のプレゼントボックスへ。配布は 2027-02-10 まで。
+         ⚠ 公開は、1.1 承認後に日本を販売国に入れた日。ストアごとに CONFIG.playOpen / appleOpen を true にする（false のストアは「配信準備中」）。
+         12-04: 用語をゲーム内の日本語（LocJa）に合わせた — デイリーパズル・四つ葉の盾・月兎の祝福。
+         画像・動画は韓国版と同じもの（ゲーム画面が韓国語）— 日本語のゲーム画面ができたら差し替える (관문 7)。ストアボタン画像は英語版バッジ。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>カパウ(KaPaw)：どうぶつパズル対戦｜無料ダウンロード</title>
+    <meta name="description" content="どうぶつたちと戦う3vs3パズル対戦ゲーム、カパウ(KaPaw)。リリース記念で、プレイヤー全員にジェム300個・おやつ10個・スキン「オークの木のお祭り」セットをプレゼント。">
+    <link rel="icon" href="../img/icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="カパウ(KaPaw)">
+    <meta property="og:title" content="カパウ(KaPaw)：どうぶつパズル対戦｜無料ダウンロード">
+    <meta property="og:description" content="リリース記念で、プレイヤー全員にジェム300個・おやつ10個・スキン「オークの木のお祭り」セットをプレゼント。">
+    <meta property="og:url" content="https://oneintl2025.com/kapaw/ja/">
+    <meta property="og:image" content="https://oneintl2025.com/kapaw/img/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="ko" href="https://oneintl2025.com/kapaw/">
+    <link rel="alternate" hreflang="ja" href="https://oneintl2025.com/kapaw/ja/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 見出しはゲームの日本語フォント (Mochiy Pop One) に合わせる -->
+    <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #fff7e8;
+            --cream-2: #ffeccc;
+            --brown: #5e3618;
+            --brown-soft: #8a6446;
+            --orange: #f39a2b;
+            --orange-deep: #d8752a;
+            --orange-light: #ffd27a;
+            --green-deep: #3f9a2c;
+            --card: #ffffff;
+            --shadow: 0 12px 32px rgba(94, 54, 24, 0.16);
+            --radius: 24px;
+            --header-h: 64px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--brown);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            word-break: normal; line-break: strict; overflow-wrap: anywhere;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; }
+        h1, h2, h3, .jua { font-family: 'Mochiy Pop One', 'Noto Sans JP', sans-serif; font-weight: 400; }
+        .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+        /* ---------- 상단 메뉴 ---------- */
+        .header {
+            position: fixed; inset: 0 0 auto 0; height: var(--header-h); z-index: 50;
+            display: flex; align-items: center;
+            background: rgba(255, 247, 232, 0.92);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 14px rgba(94, 54, 24, 0.1);
+        }
+        .header .wrap { display: flex; align-items: center; gap: 20px; }
+        .header .logo img { height: 34px; width: auto; }
+        .nav { display: flex; gap: 4px; margin-left: 12px; }
+        .nav a {
+            text-decoration: none; font-family: 'Mochiy Pop One', sans-serif; font-size: 18px;
+            padding: 8px 14px; border-radius: 999px; color: var(--brown);
+        }
+        .nav a:hover, .nav a.on { background: var(--cream-2); color: var(--orange-deep); }
+        .header .cta { margin-left: auto; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border: 0; cursor: pointer; text-decoration: none;
+            font-family: 'Mochiy Pop One', sans-serif; font-size: 18px; line-height: 1;
+            padding: 12px 22px; border-radius: 999px; color: #fff;
+            background: linear-gradient(180deg, #ffb347, var(--orange-deep));
+            box-shadow: 0 4px 0 #a9541a, 0 8px 18px rgba(216, 117, 42, 0.35);
+            transition: transform 0.12s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #a9541a; }
+        .btn.big { font-size: 26px; padding: 18px 40px; }
+        .menu-btn { display: none; margin-left: auto; background: none; border: 0; padding: 8px; cursor: pointer; }
+        .menu-btn span { display: block; width: 24px; height: 3px; margin: 5px 0; border-radius: 2px; background: var(--brown); }
+
+        /* ---------- 첫 화면 ---------- */
+        .hero { position: relative; padding-top: var(--header-h); background: var(--cream); }
+        .hero .hero-img { display: block; width: 100%; height: auto; }
+
+        .hero picture { display: block; position: relative; }
+        .hero picture::after { content: ''; position: absolute; inset: auto 0 0 0; height: 18%; background: linear-gradient(180deg, rgba(255, 247, 232, 0), var(--cream)); }
+        .hero-inner { position: relative; z-index: 1; text-align: center; padding: 6px 16px 70px; margin-top: -30px; }
+        /* 첫 화면 영상 (2026-11-15): 그림(로고·캐릭터)은 가리지 않고 그 아래에.
+           PC = 그림 높이를 화면에 맞춰 줄이고(위·아래 조금 잘림) 아래 줄에 [제목·단추 | 영상] — 1440x900에서 그림·영상·단추가 한 화면에
+           폰 = 그림 → 영상 → 제목 */
+        .hero-video { position: relative; z-index: 1; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000;
+            box-shadow: 0 18px 50px rgba(80, 45, 10, .35); border: 4px solid #fff; }
+        .hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+        @media (min-width: 860px) {
+            /* 그림은 절대 자르지 않음 (11-15 대표: 캐릭터 얼굴이 잘림) — 화면이 낮으면 그림 폭을 줄이고 양옆은 같은 그림을 흐리게 채움 */
+            .hero picture { overflow: hidden; }
+            .hero picture::before { content: ''; position: absolute; inset: -40px; background: url(../img/hero.webp) center / cover; filter: blur(22px) saturate(1.05); }
+            .hero picture::after { z-index: 1; }
+            .hero .hero-img { position: relative; margin: 0 auto; height: auto;
+                width: min(100%, max(900px, calc((100svh - var(--header-h) - 372px) * 2.402)));
+                -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+                mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+            .hero-stage { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 44px; align-items: center;
+                max-width: 1180px; margin: -8px auto 0; padding: 0 32px 48px; }
+            .hero-stage .hero-video { order: 2; width: clamp(460px, 44vw, 640px); }
+            .hero-stage .hero-inner { order: 1; margin: 0; padding: 40px 0 0; text-align: left; }
+            .hero-stage .hero .row, .hero-stage .row { justify-content: flex-start; }
+        }
+        .hero h1 { margin: 0; font-size: clamp(30px, 5vw, 54px); line-height: 1.2; text-shadow: 0 2px 0 #fff; }
+        .hero .lead { margin: 10px 0 22px; font-size: clamp(15px, 2.4vw, 20px); color: var(--brown-soft); font-weight: 500; }
+        .hero .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; }
+        .play-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(255, 255, 255, 0.94); border: 0; cursor: pointer;
+            font-family: 'Mochiy Pop One', sans-serif; font-size: 18px; color: var(--brown);
+            padding: 10px 20px 10px 12px; border-radius: 999px; box-shadow: var(--shadow);
+        }
+        .play-btn i { width: 34px; height: 34px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; }
+        .play-btn i::after { content: ''; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 3px; }
+        .hero .period { margin: 14px 0 0; font-size: 14px; color: var(--brown-soft); }
+        .scroll-hint { position: absolute; left: 50%; bottom: 18px; z-index: 1; transform: translateX(-50%); width: 26px; height: 40px; border: 3px solid var(--brown-soft); border-radius: 14px; opacity: 0.6; }
+        .scroll-hint::after { content: ''; position: absolute; left: 50%; top: 6px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--brown-soft); animation: wheel 1.6s infinite; }
+        @keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(12px); } }
+
+        /* ---------- 공통 칸 ---------- */
+        section { padding: 88px 0 24px; }
+        .sec-head { text-align: center; margin-bottom: 36px; }
+        .sec-head .tag { display: inline-block; font-family: 'Mochiy Pop One', sans-serif; font-size: 16px; color: #fff; background: var(--orange); padding: 4px 14px; border-radius: 999px; }
+        .sec-head h2 { margin: 10px 0 6px; font-size: clamp(30px, 4.6vw, 44px); line-height: 1.2; }
+        .sec-head p { margin: 0; color: var(--brown-soft); font-size: clamp(15px, 2.2vw, 18px); }
+        .sec-head p.how { margin-top: 12px; display: inline-block; padding: 8px 18px; background: var(--cream); border-radius: 14px; line-height: 1.5; font-size: clamp(14px, 2vw, 16px); word-break: normal; line-break: strict; overflow-wrap: anywhere; }
+
+        /* ---------- 출시 선물 ---------- */
+        .reward-box {
+            background: linear-gradient(160deg, #fff1cf, #ffd98f);
+            border: 4px solid #fff; border-radius: 32px; box-shadow: var(--shadow);
+            padding: 36px 20px 32px; text-align: center;
+        }
+        .reward-items { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
+        .reward-item { width: 200px; background: #fff; border-radius: var(--radius); padding: 18px 12px 16px; box-shadow: 0 6px 0 #f0c070; }
+        .reward-item img { height: 110px; width: auto; margin: 0 auto 8px; object-fit: contain; }
+        .reward-item img[src*="reward_party"] { width: 100%; height: 110px; object-fit: cover; border-radius: 14px; }
+        .reward-item { width: 220px; }
+        .reward-item .name { font-family: 'Mochiy Pop One', sans-serif; font-size: 24px; }
+        .reward-item .sub { font-size: 14px; color: var(--brown-soft); }
+        .reward-note { margin: 16px 0 0; font-size: 13px; color: var(--brown-soft); }
+        .set-show { margin-top: 28px; text-align: center; }
+        .set-show h3 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 32px); }
+        .set-show h3 span { color: var(--orange-deep); }
+        .set-show p { margin: 0 auto 16px; max-width: 640px; color: var(--brown-soft); }
+        .set-shots { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .set-shots figure { margin: 0; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+        .set-shots video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #2a2350; }
+        .set-shots figcaption { padding: 8px 0 10px; font-family: 'Mochiy Pop One', sans-serif; font-size: 18px; }
+        @media (min-width: 860px) { .set-shots { max-width: 860px; margin: 0 auto; } }
+
+        .stores { display: flex; gap: 10px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+        .store { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; }
+        .store img { height: 48px; width: auto; }
+        .store.soon img { filter: grayscale(1); opacity: 0.5; }
+        .store .note { font-size: 13px; color: var(--brown-soft); }
+        /* 출시 전: 스토어 단추 대신 출시일 (2026-11-13 대표: 흐린 단추는 사기처럼 보임) */
+        .launch-day { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 rgba(90,50,21,.12); }
+        .launch-day b { font-family: 'Montserrat', sans-serif; font-size: 26px; color: var(--orange-deep); white-space: nowrap; flex: none; }
+        .launch-day span { font-size: 15px; font-weight: 700; color: #5a3215; line-height: 1.35; text-align: left; }
+        .reward-box .stores { margin: 6px 0 4px; }
+        .reward-box .store img { height: 56px; }
+
+        /* ---------- 게임 소개 ---------- */
+        .about { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+        .about .shot { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #000; aspect-ratio: 16 / 9; }
+        .about .shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .sound-btn {
+            position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255, 255, 255, 0.94); border: 0; cursor: pointer; box-shadow: var(--shadow);
+            font-family: 'Mochiy Pop One', sans-serif; font-size: 16px; color: var(--brown); padding: 8px 14px; border-radius: 999px;
+        }
+        .sound-btn i { width: 0; height: 0; border-left: 0 solid transparent; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 10px solid var(--orange); }
+        .points { display: grid; gap: 14px; }
+        .point { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: 20px; padding: 16px 18px; box-shadow: 0 6px 18px rgba(94, 54, 24, 0.08); }
+        .point .num { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); color: #fff; font-family: 'Mochiy Pop One', sans-serif; font-size: 20px; }
+        .point h3 { margin: 0 0 2px; font-size: 22px; }
+        .point p { margin: 0; color: var(--brown-soft); font-size: 15px; }
+
+        /* ---------- 캐릭터 ---------- */
+        .chars { background: linear-gradient(180deg, var(--cream) 0%, #e8f6d8 100%); padding-bottom: 72px; }
+        .char-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+        .char-tab { border: 3px solid transparent; background: #fff; cursor: pointer; border-radius: 50%; width: 76px; height: 76px; padding: 6px; box-shadow: 0 6px 16px rgba(94, 54, 24, 0.12); transition: transform 0.15s; }
+        .char-tab img { width: 100%; height: 100%; object-fit: contain; }
+        .char-tab.on { border-color: var(--orange); transform: translateY(-4px); }
+        .char-panel { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; background: #fff; border-radius: 32px; box-shadow: var(--shadow); padding: 24px 20px; }
+        .char-art { display: flex; justify-content: center; align-items: flex-end; min-height: 300px; border-radius: 24px; background: radial-gradient(circle at 50% 65%, #fff 0, var(--char-bg, #ffe3b8) 70%); }
+        .char-art img { max-height: 300px; width: auto; animation: bob 2.6s ease-in-out infinite; }
+        @keyframes bob { 50% { transform: translateY(-8px); } }
+        .char-info .role { display: inline-block; font-size: 14px; font-weight: 700; color: #fff; background: var(--char-color, var(--orange)); padding: 3px 12px; border-radius: 999px; }
+        .char-info h3 { margin: 8px 0 2px; font-size: 40px; line-height: 1.1; }
+        .char-info .kind { color: var(--brown-soft); margin-bottom: 14px; }
+        .skills { display: grid; gap: 8px; }
+        .skill { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: baseline; padding: 10px 12px; background: var(--cream); border-radius: 14px; }
+        .skill b { font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 14px; color: var(--brown-soft); }
+        .skill .t { font-family: 'Mochiy Pop One', sans-serif; font-size: 19px; }
+        .skill .d { display: block; font-size: 14px; color: var(--brown-soft); word-break: normal; line-break: strict; overflow-wrap: anywhere; }
+        .skill.ult { background: linear-gradient(90deg, #fff0d0, #ffe0a6); }
+        .skill.ult b { color: var(--orange-deep); }
+
+        /* ---------- 즐길 거리 ---------- */
+        .mode-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .mode-tab { border: 0; cursor: pointer; font-family: 'Mochiy Pop One', sans-serif; font-size: 18px; padding: 10px 20px; border-radius: 999px; background: #fff; color: var(--brown); box-shadow: 0 4px 12px rgba(94, 54, 24, 0.1); }
+        .mode-tab.on { background: var(--orange); color: #fff; }
+        .mode-view { background: #fff; border-radius: 32px; box-shadow: var(--shadow); overflow: hidden; }
+        .mode-view img { width: 100%; aspect-ratio: 2868 / 1320; object-fit: cover; }
+        .mode-view .body { padding: 20px 24px 26px; text-align: center; }
+        .mode-view h3 { margin: 0 0 6px; font-size: 28px; color: var(--orange-deep); }
+        .mode-view p { margin: 0 auto; max-width: 620px; color: var(--brown-soft); }
+
+        /* ---------- 꾸미기 ---------- */
+        .decor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .decor { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 20px rgba(94, 54, 24, 0.1); }
+        .decor img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+        .decor .cap { padding: 10px 14px 12px; }
+        .decor .cap b { display: block; font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 19px; }
+        .decor .cap span { font-size: 13px; color: var(--brown-soft); }
+        .decor-sub { margin: 30px 0 14px; text-align: center; font-size: 24px; }
+
+        /* ---------- 마지막 권유 ---------- */
+        .final { padding: 88px 0 80px; }
+        .final-box { text-align: center; border-radius: 32px; padding: 44px 20px 36px; background: linear-gradient(160deg, var(--orange-light), var(--orange)); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+        .final-box h2 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 46px); color: #fff; text-shadow: 0 3px 0 rgba(94, 54, 24, 0.35); position: relative; }
+        .final-box p { margin: 0 0 22px; color: #5a3215; font-weight: 500; position: relative; }
+        .final-box .stores { position: relative; }
+        .final-box .store .note { color: #5a3215; }
+        .final-box .peek { position: absolute; bottom: -10px; height: 150px; width: auto; }
+        .final-box .peek.l { left: 3%; }
+        .final-box .peek.r { right: 3%; }
+
+        /* ---------- 회사 정보 ---------- */
+        footer { background: #4a2a12; color: #e9d6c3; padding: 34px 0 40px; font-size: 13px; line-height: 1.8; }
+        footer .links { margin-bottom: 12px; }
+        footer .links a { color: #fff; font-weight: 700; margin-right: 16px; text-decoration: none; }
+        footer .copy { margin-top: 10px; color: #b99a80; }
+        footer .nw, .launch-day .nw { white-space: nowrap; }
+
+        /* ---------- 아래 고정 단추 (폰) ---------- */
+        .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 247, 232, 0.95); box-shadow: 0 -4px 16px rgba(94, 54, 24, 0.12); display: none; }
+        .sticky-cta .btn { width: 100%; font-size: 21px; padding: 15px; }
+
+        /* ---------- 영상 창 ---------- */
+
+        /* 나타나며 올라오기 */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+        .reveal.in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .char-art img, .scroll-hint::after { animation: none; } }
+
+        @media (min-width: 860px) {
+            .about { grid-template-columns: 1fr; }   /* 트레일러를 가로 전체로 크게, 설명 셋은 아래 한 줄 (2026-10-27) */
+            .about .points { grid-template-columns: repeat(3, 1fr); }
+            .char-panel { grid-template-columns: 1fr 1.1fr; padding: 32px; }
+            .char-art { min-height: 420px; }
+            .char-art img { max-height: 400px; }
+            .decor-grid { grid-template-columns: repeat(4, 1fr); }
+            .decor-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 560px; margin: 0 auto; }
+            .store img { height: 56px; }
+        }
+        @media (max-width: 859px) {
+            :root { --header-h: 56px; }
+            .header .logo img { height: 28px; }
+            .nav, .header .cta { display: none; }
+            .menu-btn { display: block; }
+            .nav.open {
+                display: flex; flex-direction: column; position: absolute; top: var(--header-h); left: 0; right: 0; margin: 0;
+                background: var(--cream); padding: 8px 16px 16px; box-shadow: 0 10px 20px rgba(94, 54, 24, 0.15);
+            }
+            .nav.open a { font-size: 20px; padding: 12px 8px; border-radius: 12px; }
+            .hero-inner { padding: 6px 16px 8px; margin-top: -16px; }
+            .hero-video { width: calc(100% - 32px); margin: -24px auto 0; border-width: 3px; }   /* 폰: 그림 아래에 영상 (첫 화면 안에 들어옴) */
+            .hero-video + .hero-inner { margin-top: 0; padding-top: 16px; }
+            .scroll-hint { display: none; }
+            .hero .row .btn.big { display: none; }
+            .sticky-cta { display: block; }
+            footer { padding-bottom: 110px; }
+            section { padding-top: 64px; }
+            .final-box .peek { display: none; }
+            .sec-head h2 { font-size: 27px; }
+            .char-tabs { gap: 8px; flex-wrap: nowrap; }
+            .store img { height: 42px; }
+            .reward-box { padding: 30px 14px 26px; }
+            .char-tab { width: 60px; height: 60px; padding: 4px; }
+            .char-art { min-height: 230px; }
+            .char-art img { max-height: 220px; }
+            .char-info h3 { font-size: 34px; }
+        }
+            /* 日本語版: Mochiy Pop One は Jua より字幅が広いので見出しを少し小さく */
+        .hero h1 { font-size: clamp(26px, 4.2vw, 46px); }
+        .sec-head h2 { font-size: clamp(24px, 3.8vw, 38px); }
+        .nav a { font-size: 15px; padding: 8px 10px; }
+        .btn { font-size: 16px; }
+        .btn.big { font-size: 22px; }
+        .reward-item .name { font-size: 19px; line-height: 1.35; white-space: pre-line; }
+        .char-info h3 { font-size: 34px; }
+        .skill { grid-template-columns: 70px 1fr; }
+        .skill b { font-size: 12px; }
+        .skill .t { font-size: 16px; }
+        .mode-tab { font-size: 15px; }
+        .mode-view h3 { font-size: 24px; }
+        .point h3 { font-size: 19px; }
+        .decor .cap b { font-size: 16px; }
+        @media (max-width: 859px) { .sec-head h2 { font-size: 23px; } .char-info h3 { font-size: 28px; } }
+    </style>
+
+</head>
+<body>
+    <header class="header">
+        <div class="wrap">
+            <a class="logo" href="#top" aria-label="カパウ トップへ"><img src="../img/logo.webp" width="900" height="243" alt="KaPaw"></a>
+            <nav class="nav" data-nav>
+                <a href="#reward">ダウンロード</a>
+                <a href="#about">ゲーム紹介</a>
+                <a href="#characters">キャラクター</a>
+                <a href="#modes">ゲームモード</a>
+                <a href="#decor">スキン</a>
+            </nav>
+            <a class="btn cta" href="#reward">ダウンロード</a>
+            <button class="menu-btn" type="button" aria-label="メニューを開く" data-menu><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero" id="top">
+            <picture>
+                <source media="(max-width: 859px)" srcset="../img/hero_m.webp" width="900" height="604">
+                <img class="hero-img" src="../img/hero.webp" width="2868" height="1194" alt="カパウ：花畑に集まったどうぶつ5匹">
+            </picture>
+            <div class="hero-stage">
+            <div class="hero-video" id="trailer">
+                <video data-inline src="media/kapaw_play_ja.mp4" poster="media/kapaw_play_ja_poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="カパウのゲーム映像"></video>
+                <button class="sound-btn" type="button" data-sound><i></i><span>音をオン</span></button>
+            </div>
+            <div class="hero-inner">
+                <h1>かわいい顔して、<br>勝負は本気。</h1>
+                <p class="lead">どうぶつたちと戦う、3vs3パズル対戦</p>
+                <div class="row">
+                    <a class="btn big" href="#reward">今すぐダウンロード</a>
+                    <button class="play-btn" type="button" data-video><i></i>トレーラー</button>
+                </div>
+                <p class="period">Google Play・App Store 無料ダウンロード</p>
+            </div>
+            </div>
+            <span class="scroll-hint" aria-hidden="true"></span>
+        </div>
+
+        <!-- リリース記念プレゼント -->
+        <section id="reward">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="tag">EVENT</span>
+                    <h2>リリース記念プレゼント</h2>
+                    <p>ゲームをはじめた方全員にプレゼント。</p>
+                </div>
+                <div class="reward-box reveal">
+                    <div class="reward-items" data-rewards></div>
+                    <div class="stores" data-stores></div>
+                    <p class="reward-note">※「オークの木のお祭り」セットは 2027年2月10日までに初めてログインした方が対象です。ジェムとおやつは、ゲーム内のプレゼントボックスにお届けします。</p>
+                </div>
+                <div class="set-show reveal">
+                    <h3>リリース記念スキン <span>「オークの木のお祭り」</span></h3>
+                    <p>夜空に上がる花火と、空に浮かぶ風船。ホーム・対戦画面・BGM・エフェクトまで、まるごと変わります。</p>
+                    <div class="set-shots">
+                        <figure><video src="../media/party_lobby.mp4" poster="../media/party_lobby_poster.jpg" width="1280" height="720" muted autoplay loop playsinline preload="metadata" aria-label="オークの木のお祭りのホーム：マックスの後ろで花火が上がる様子"></video></figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ゲーム紹介 -->
+        <section id="about">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="tag">ABOUT</span>
+                    <h2>3つそろえたら、攻撃スタート</h2>
+                    <p>相手と同時にパズルを解いて、先に倒したほうの勝ち。</p>
+                </div>
+                <div class="about">
+                    <div class="points">
+                        <div class="point reveal"><span class="num">1</span><div><h3>連鎖攻撃</h3><p>連鎖が続くほど、攻撃が強くなります。</p></div></div>
+                        <div class="point reveal"><span class="num">2</span><div><h3>キャラのスキル</h3><p>氷、岩、出血、回復。キャラごとにスキルが違います。</p></div></div>
+                        <div class="point reveal"><span class="num">3</span><div><h3>特殊ピース</h3><p>ロケット、ボム、そして線を描いて消すステッキ。</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- キャラクター -->
+        <section id="characters" class="chars">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="tag">CHARACTER</span>
+                    <h2>キャラクター</h2>
+                    <p>マックス、ココ、ミント、ロッキー、ナイン</p>
+                    <p class="how">ピースを消すとスキルゲージがたまります。<br>たまったスキルは、好きなときに使えます。</p>
+                </div>
+                <div class="char-tabs" data-char-tabs></div>
+                <div class="char-panel reveal">
+                    <div class="char-art" data-char-art><img src="../img/char_dog.webp" alt=""></div>
+                    <div class="char-info">
+                        <span class="role" data-char-role></span>
+                        <h3 data-char-name></h3>
+                        <div class="kind" data-char-kind></div>
+                        <div class="skills" data-char-skills></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ゲームモード -->
+        <section id="modes">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="tag">GAME MODE</span>
+                    <h2>ゲームモード</h2>
+                    <p>対戦・冒険・パズル</p>
+                </div>
+                <div class="mode-tabs" data-mode-tabs></div>
+                <div class="mode-view reveal">
+                    <img data-mode-img src="img/mode_battle_ja.webp" width="1280" height="589" alt="">
+                    <div class="body"><h3 data-mode-title></h3><p data-mode-desc></p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- スキン -->
+        <section id="decor">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="tag">SKIN</span>
+                    <h2>スキン</h2>
+                    <p>テーマはホーム・BGM・エフェクトを、バトルスキンは対戦画面を変えます。</p>
+                </div>
+                <h3 class="decor-sub reveal">テーマ</h3>
+                <div class="decor-grid">
+                    <div class="decor reveal"><img src="../img/theme_meadow.webp" loading="lazy" alt="草原のテーマ"><div class="cap"><b>草原</b><span>基本のテーマ</span></div></div>
+                    <div class="decor reveal"><img src="../img/theme_winter.webp" loading="lazy" alt="雪の降る町のテーマ"><div class="cap"><b>雪の降る町</b><span>雪の降る冬の町</span></div></div>
+                    <div class="decor reveal"><img src="../img/theme_halloween.webp" loading="lazy" alt="かぼちゃ祭りのテーマ"><div class="cap"><b>かぼちゃ祭り</b><span>ハロウィンのかぼちゃの町</span></div></div>
+                    <div class="decor reveal"><img src="../img/theme_xmas.webp" loading="lazy" alt="クリスマスタウンのテーマ"><div class="cap"><b>クリスマスタウン</b><span>シーズンパス限定</span></div></div>
+                </div>
+                <h3 class="decor-sub reveal">バトルスキン</h3>
+                <div class="decor-grid two">
+                    <div class="decor reveal"><img src="../img/skin_gold.webp" loading="lazy" alt="黄金の宮殿のバトルスキン"><div class="cap"><b>黄金の宮殿</b><span>金の枠・王冠・金色の背景</span></div></div>
+                    <div class="decor reveal"><img src="../img/skin_neon.webp" loading="lazy" alt="ネオンアーケードのバトルスキン"><div class="cap"><b>ネオンアーケード</b><span>ネオンの枠・光るマス目の背景</span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="final">
+            <div class="wrap">
+                <div class="final-box reveal">
+                    <img class="peek l" src="../img/char_fox.webp" alt="" loading="lazy">
+                    <img class="peek r" src="../img/char_penguin.webp" alt="" loading="lazy">
+                    <h2>今すぐダウンロード</h2>
+                    <p>Google Play・App Store 無料ダウンロード</p>
+                    <div class="stores" data-stores></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="links">
+                <a href="terms.html">利用規約</a>
+                <a href="privacy.html">プライバシーポリシー</a>
+                <a href="tokushoho.html">特定商取引法に基づく表記</a>
+                <a href="#" data-x hidden target="_blank" rel="noopener">公式X</a>
+                <a href="../" lang="ko">韓国語サイト</a>
+            </div>
+            <div><span class="nw">ONE International Inc.</span> <span class="nw">（大韓民国）</span></div>
+            <div>お問い合わせ admin@oneintl2025.com</div>
+            <div class="copy">© ONE INTERNATIONAL Co., Ltd. All Rights Reserved. ・ <span class="nw">基本プレイ無料（一部アイテム課金あり）</span></div>
+        </div>
+    </footer>
+
+    <div class="sticky-cta"><a class="btn" href="#reward">今すぐダウンロード</a></div>
+
+    <script>
+        var CONFIG = {
+            // 日本のストアページ (同じアプリ。日本で販売を始めたら、このページに「入手」ボタンが出る)
+            playUrl: 'https://play.google.com/store/apps/details?id=com.one.kapaw&hl=ja&gl=JP',
+            appStoreUrl: 'https://apps.apple.com/jp/app/id6821535063',
+            // 日本で販売を始めたら true にする (1.1 承認後に販売国へ追加した日)。false のストアはボタンの代わりに「配信準備中」を出し、
+            // スマホの「ダウンロード」もそのストアへは飛ばさない（飛ぶと「お住まいの国では利用できません」になるため）。
+            playOpen: false,
+            appleOpen: false,
+            // 公式Xができたら URL を入れる (01_남은일 J7)。空ならフッターに出さない
+            xUrl: '',
+            rewards: [
+                { img: '../img/snack.webp', name: 'おやつ10個', sub: 'プレゼントボックスへお届け' },
+                { img: '../img/gem_pouch.webp', name: 'ジェム300個', sub: 'プレゼントボックスへお届け' },
+                { img: '../img/reward_party.webp', name: 'オークの木のお祭り\nセット', sub: '初回起動時から使えるスキン' }
+            ],
+            // 韓国版と同じ計測 (日本語プライバシーポリシー「外部ツール」節に記載済み)。この PC で開いた試験ページでは記録しない
+            gaId: 'G-CG9Z8ZSGQG',
+            metaPixelId: '1479961564058164'
+        };
+
+        var LANDING_HREF = location.href;
+        var UTM = (function () {
+            var q = new URLSearchParams(location.search), keep = [];
+            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+                if (q.get(k)) keep.push(k + '=' + encodeURIComponent(q.get(k)));
+            });
+            var v = keep.join('&');
+            try { if (v) sessionStorage.setItem('kapaw_ja_utm', v); else v = sessionStorage.getItem('kapaw_ja_utm') || ''; } catch (e) {}
+            return v;
+        })();
+
+        var TRACK = !/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && location.protocol !== 'file:';
+        // この PC で開いた試験ページだけ: ?open=play / apple / play,apple で販売開始後の見た目を確認できる
+        if (!TRACK) { var openQ = new URLSearchParams(location.search).get('open'); if (openQ != null) { CONFIG.playOpen = /play/.test(openQ); CONFIG.appleOpen = /apple/.test(openQ); } }
+        if (TRACK && CONFIG.gaId) {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', CONFIG.gaId, { page_location: LANDING_HREF });
+            var g = document.createElement('script'); g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtag/js?id=' + CONFIG.gaId;
+            document.head.appendChild(g);
+        }
+        if (TRACK && CONFIG.metaPixelId) {
+            !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+                if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+                s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', CONFIG.metaPixelId);
+            fbq('track', 'PageView');
+        }
+
+        var CHARS = [
+            { id: 'dog', name: 'マックス', kind: 'コーギー', role: '攻撃', color: '#e8792c', bg: '#ffe3b8',
+              skills: [['ひっかき', '相手をひっかいてダメージを与えます。'], ['連続かみつき', '3回続けてかみつき、ダメージを与えます。'], ['うなり声', '出血させて、6秒間HPを削ります。'], ['遠吠え', '一撃で大きなダメージを与えます。']] },
+            { id: 'rabbit', name: 'ココ', kind: 'ウサギ', role: '回復', color: '#e86aa0', bg: '#ffe0ec',
+              skills: [['にんじん', '6秒間、HPが少しずつ回復します。'], ['おそうじ', '自分の盤面の岩と氷を取り除き、HPを回復します。'], ['四つ葉の盾', 'シールドが自動で張られ、受けるダメージを減らします。'], ['月兎の祝福', 'HPを回復し、シールドを張ります。']] },
+            { id: 'penguin', name: 'ミント', kind: 'ペンギン', role: 'おじゃま', color: '#3d8fd8', bg: '#dceeff',
+              skills: [['氷', '相手のピースを凍らせ、ダメージを与えます。'], ['つらら', '3回割らないと解けない氷を打ち込み、ダメージを与えます。'], ['寒波', '相手の盤面に雪を降らせ、ピースの動きを遅くします。'], ['ブリザード', '相手の盤面をまとめて凍らせ、動きを遅くします。ダメージも与えます。']] },
+            { id: 'panda', name: 'ロッキー', kind: 'パンダ', role: '防御', color: '#5b6b7a', bg: '#e6ece6',
+              skills: [['岩石', '相手の盤面に岩を落とし、ダメージを与えます。'], ['岩の壁', '相手の盤面の真ん中に岩の壁を立て、ダメージを与えます。'], ['カチコチ', 'ひびの入った岩を固め直し、岩をもう1つ落とします。'], ['落石', '岩をまとめて落とし、大きなダメージを与えます。']] },
+            { id: 'fox', name: 'ナイン', kind: 'キツネ', role: '特殊ピース', color: '#d8572a', bg: '#ffe0cc',
+              skills: [['狐火', '自分の盤面に特殊ピースを仕込みます。'], ['化け術', '仕込んだ特殊ピースをまとめて目覚めさせます。'], ['化かし', 'しばらくの間、マッチ攻撃が強くなります。'], ['九尾', '九尾のピースがまとめて弾け、大きなダメージを与えます。']] }
+        ];
+
+        var MODES = [
+            { name: '対戦', img: 'img/mode_battle_ja.webp', title: '3vs3対戦', desc: 'キャラ3人でチームを組み、相手チームと同時にパズルを解いて戦います。フレンドとは1vs1で対戦できます。' },
+            { name: '冒険', img: 'img/mode_map_ja.webp', title: '冒険 100ステージ', desc: 'にんじん畑から空の宮殿まで、100ステージ。難易度は3段階で、地域ごとに新しいギミックとボスが登場します。' },
+            { name: 'パズル', img: 'img/mode_puzzle_ja.webp', title: 'パズル', desc: '決められたターン内に目標を達成する、180のパズル。デイリーパズルは毎日変わります。' }
+            // 挑戦の塔は 1.1.0 でゲーム内「準備中」(12-02) → 載せない (12-11 대표 "폐기하거나 멈춰있는 것들은 같이 바꿔")
+        ];
+
+        function playLink() {
+            var v = UTM || 'utm_source=kapaw_landing_ja&utm_medium=web';
+            return CONFIG.playUrl + '&referrer=' + encodeURIComponent(v);
+        }
+        function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+        var storeTracked = false;
+        function trackStore(store, place) {
+            if (window.gtag) gtag('event', 'store_click', { store: store, place: place, lang: 'ja' });
+            if (storeTracked) return;
+            storeTracked = true;
+            if (window.fbq) fbq('track', 'Lead', { content_name: 'store_click_ja', content_category: store });
+        }
+        function storeButton(href, img, alt) {
+            var a = el('a', 'store');
+            a.href = href; a.target = '_blank'; a.rel = 'noopener';
+            a.addEventListener('click', function () { trackStore(/apple\.com/.test(href) ? 'apple' : 'play', a.closest('.final-box') ? 'final' : 'reward'); });
+            var i = el('img'); i.src = img; i.alt = alt; a.appendChild(i);
+            return a;
+        }
+        // 販売前のストア: ボタンの代わりに「配信準備中」(.launch-day 枠)
+        function storeSoon(name) {
+            var d = el('div', 'launch-day');
+            var t = el('span'); t.innerHTML = '<span class="nw">' + name + '</span><br>配信準備中'; d.appendChild(t);
+            return d;
+        }
+        document.querySelectorAll('[data-stores]').forEach(function (box) {
+            box.appendChild(CONFIG.playOpen ? storeButton(playLink(), '../img/google_play_en.png', 'Google Play で入手') : storeSoon('Google Play'));
+            box.appendChild(CONFIG.appleOpen ? storeButton(CONFIG.appStoreUrl, '../img/app_store_en.svg', 'App Store で入手') : storeSoon('App Store'));
+        });
+        (function () {
+            var x = document.querySelector('[data-x]');
+            if (CONFIG.xUrl) { x.href = CONFIG.xUrl; x.hidden = false; } else x.remove();
+        })();
+
+        function deviceStore() {
+            var ua = navigator.userAgent;
+            if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'apple';
+            if (/Android/.test(ua)) return 'play';
+            return '';
+        }
+
+        var rewards = document.querySelector('[data-rewards]');
+        CONFIG.rewards.forEach(function (r) {
+            var d = el('div', 'reward-item'), i = el('img'); i.src = r.img; i.alt = '';
+            d.appendChild(i); d.appendChild(el('div', 'name', r.name)); d.appendChild(el('div', 'sub', r.sub));
+            rewards.appendChild(d);
+        });
+
+        var tabs = document.querySelector('[data-char-tabs]');
+        function showChar(c) {
+            var panel = document.querySelector('.char-panel');
+            panel.style.setProperty('--char-color', c.color);
+            panel.style.setProperty('--char-bg', c.bg);
+            var art = document.querySelector('[data-char-art] img');
+            art.src = '../img/char_' + c.id + '.webp'; art.alt = c.kind + 'の' + c.name;
+            document.querySelector('[data-char-role]').textContent = c.role;
+            document.querySelector('[data-char-name]').textContent = c.name;
+            document.querySelector('[data-char-kind]').textContent = c.kind;
+            var list = document.querySelector('[data-char-skills]'); list.innerHTML = '';
+            c.skills.forEach(function (s, i) {
+                var row = el('div', 'skill' + (i === 3 ? ' ult' : ''));
+                row.appendChild(el('b', null, i === 3 ? '必殺技' : 'スキル' + (i + 1)));
+                var t = el('span'); t.appendChild(el('span', 't', s[0])); t.appendChild(el('span', 'd', s[1]));
+                row.appendChild(t); list.appendChild(row);
+            });
+            tabs.querySelectorAll('.char-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.id === c.id); });
+        }
+        CHARS.forEach(function (c) {
+            var b = el('button', 'char-tab'); b.type = 'button'; b.dataset.id = c.id; b.setAttribute('aria-label', c.name);
+            var i = el('img'); i.src = '../img/char_' + c.id + '.webp'; i.alt = ''; b.appendChild(i);
+            b.addEventListener('click', function () { showChar(c); });
+            tabs.appendChild(b);
+        });
+        showChar(CHARS[0]);
+
+        var modeTabs = document.querySelector('[data-mode-tabs]'), modeIndex = 0, modeTimer;
+        function showMode(i) {
+            modeIndex = i; var m = MODES[i];
+            var img = document.querySelector('[data-mode-img]'); img.src = m.img; img.alt = m.title;
+            document.querySelector('[data-mode-title]').textContent = m.title;
+            document.querySelector('[data-mode-desc]').textContent = m.desc;
+            modeTabs.querySelectorAll('.mode-tab').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+        }
+        MODES.forEach(function (m, i) {
+            var b = el('button', 'mode-tab', m.name); b.type = 'button';
+            b.addEventListener('click', function () { clearInterval(modeTimer); showMode(i); });
+            modeTabs.appendChild(b);
+        });
+        showMode(0);
+        modeTimer = setInterval(function () { showMode((modeIndex + 1) % MODES.length); }, 6000);
+
+        var nav = document.querySelector('[data-nav]');
+        document.querySelector('[data-menu]').addEventListener('click', function () { nav.classList.toggle('open'); });
+        nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
+
+        var links = nav.querySelectorAll('a');
+        var spy = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
+
+        // 「ダウンロード」: スマホはそのストアへ (販売前のストアには飛ばさない)、PC はストアボタンの所へ
+        var rewardSec = document.getElementById('reward');
+        document.querySelectorAll('a[href="#reward"]').forEach(function (a) {
+            a.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                var place = a.closest('.hero') ? 'hero' : a.closest('.sticky-cta') ? 'sticky' : a.closest('.nav') ? 'menu' : 'header';
+                var s = deviceStore();
+                if (s && (s === 'apple' ? CONFIG.appleOpen : CONFIG.playOpen)) {
+                    trackStore(s, place);
+                    var to = s === 'apple' ? CONFIG.appStoreUrl : playLink();
+                    setTimeout(function () { location.href = to; }, 300);
+                    return;
+                }
+                rewardSec.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
+                rewardSec.querySelector('.stores').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+        var stickyCta = document.querySelector('.sticky-cta');
+        new IntersectionObserver(function (es) {
+            es.forEach(function (e) { stickyCta.style.visibility = e.isIntersecting ? 'hidden' : ''; });
+        }, { threshold: 0.2 }).observe(rewardSec.querySelector('.stores'));
+
+        var rv = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(function (e) { rv.observe(e); });
+
+        var trailer = document.querySelector('[data-inline]'), soundBtn = document.querySelector('[data-sound]');
+        function setSound(on) {
+            trailer.muted = !on;
+            soundBtn.querySelector('span').textContent = on ? '音をオフ' : '音をオン';
+        }
+        new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (e.isIntersecting) trailer.play().catch(function () {});
+                else trailer.pause();
+            });
+        }, { threshold: 0.35 }).observe(trailer);
+        soundBtn.addEventListener('click', function () { setSound(trailer.muted); trailer.play().catch(function () {}); });
+        document.querySelectorAll('[data-video]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                document.getElementById('trailer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                trailer.currentTime = 0;
+                setSound(true);
+                trailer.play().catch(function () {});
+            });
+        });
+    </script>
+</body>
+</html>

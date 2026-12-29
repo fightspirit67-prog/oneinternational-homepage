@@ -1,5 +1,5 @@
-<!-- 카파우 브랜드·사전등록 페이지 (2026-10-23): 쇼츠·SNS 광고를 누르면 들어오는 곳. 넥슨 사전등록 페이지 구성(상단 메뉴·꽉 찬 첫 화면·보상·캐릭터·모드·회사 정보)을 카파우 그림체로.
-     스토어 단추는 utm_* 를 Play 설치 기록(referrer)으로 넘겨 Play 콘솔에서 광고별로 봄. 아래 CONFIG만 바꾸면 보상·스토어 주소가 바뀜 -->
+<!-- 카파우 소개·다운로드 페이지: 쇼츠·SNS 광고를 누르면 들어오는 곳 (2026-10-23 처음, 2026-12-29 대표 "사전등록 빼고 바로" → 번호 칸·출시 전 표시를 지우고 스토어 다운로드 페이지로 다시 씀).
+     상단 메뉴·꽉 찬 첫 화면·선물·캐릭터·모드·회사 정보. 스토어 단추는 utm_* 를 Play 설치 기록(referrer)으로 넘겨 Play 콘솔에서 광고별로 봄. 아래 CONFIG만 바꾸면 선물·스토어 주소가 바뀜 -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -139,7 +139,7 @@
         .sec-head p { margin: 0; color: var(--brown-soft); font-size: clamp(15px, 2.2vw, 18px); }
         .sec-head p.how { margin-top: 12px; display: inline-block; padding: 8px 18px; background: var(--cream); border-radius: 14px; line-height: 1.5; font-size: clamp(14px, 2vw, 16px); word-break: keep-all; }
 
-        /* ---------- 사전등록 보상 ---------- */
+        /* ---------- 출시 선물 ---------- */
         .reward-box {
             background: linear-gradient(160deg, #fff1cf, #ffd98f);
             border: 4px solid #fff; border-radius: 32px; box-shadow: var(--shadow);
@@ -163,47 +163,13 @@
         .set-shots figcaption { padding: 8px 0 10px; font-family: 'Jua', sans-serif; font-size: 18px; }
         @media (min-width: 860px) { .set-shots { max-width: 860px; margin: 0 auto; } }
 
-        /* ---------- 휴대폰 번호 사전등록 ---------- */
-        .prereg { max-width: 520px; margin: 0 auto 22px; text-align: left; }
-        .prereg-row { display: flex; gap: 8px; }
-        .prereg input[type=tel] {
-            flex: 1; min-width: 0; height: 56px; padding: 0 18px; border: 3px solid #fff; border-radius: 16px;
-            font: 500 18px 'Noto Sans KR', sans-serif; color: var(--brown); background: #fff; box-shadow: inset 0 2px 4px rgba(94, 54, 24, 0.12);
-        }
-        .prereg input[type=tel]:focus { outline: none; border-color: var(--orange); }
-        .prereg .btn { height: 56px; padding: 0 24px; border-radius: 16px; font-size: 20px; flex: none; }
-        .prereg .btn:disabled { opacity: 0.6; cursor: default; transform: none; }
-        .agree { margin: 14px 0 0; padding: 14px 16px; background: rgba(255, 255, 255, 0.7); border-radius: 16px; font-size: 14px; }
-        .agree label { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
-        .agree label.all { font-weight: 700; font-size: 15px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid #f0d3a2; }
-        .agree input { width: 18px; height: 18px; accent-color: var(--orange-deep); flex: none; margin: 0; }
-        .agree .req { color: var(--orange-deep); font-weight: 700; }
-        .agree .more { margin-left: auto; background: none; border: 0; padding: 2px 4px; font: inherit; font-size: 13px; color: var(--brown-soft); text-decoration: underline; cursor: pointer; flex: none; }
-        .agree .detail { display: none; margin: 2px 0 6px 26px; padding: 10px 12px; background: #fff; border-radius: 10px; font-size: 13px; line-height: 1.7; color: var(--brown-soft); }
-        .agree .detail.open { display: block; }
-        .agree .detail b { color: var(--brown); font-weight: 500; }
-        .prereg-msg { min-height: 22px; margin: 10px 0 0; font-size: 15px; font-weight: 500; text-align: center; }
-        .prereg-msg.err { color: #c0392b; }
-        .prereg-msg.ok { color: var(--green-deep); }
-        .prereg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-        .or-store { margin: 4px 0 12px; font-size: 14px; color: var(--brown-soft); }
-        @media (max-width: 859px) { .prereg .btn { padding: 0 16px; font-size: 18px; } }
-
         .stores { display: flex; gap: 10px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
         .store { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; }
         .store img { height: 48px; width: auto; }
         .store.soon img { filter: grayscale(1); opacity: 0.5; }
         .store .note { font-size: 13px; color: var(--brown-soft); }
-        /* 출시 전: 스토어 단추 대신 출시일 (2026-11-13 대표: 흐린 단추는 사기처럼 보임) */
-        .launch-day { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 rgba(90,50,21,.12); }
-        .launch-day b { font-family: 'Montserrat', sans-serif; font-size: 26px; color: var(--orange-deep); white-space: nowrap; flex: none; }
-        .launch-day span { font-size: 15px; font-weight: 700; color: #5a3215; line-height: 1.35; text-align: left; }
-        .final-box .launch-cta { display: inline-block; margin-top: 4px; }
-        /* 출시 뒤 (2026-11-26 대표 "홈페이지 고쳐"): 사전등록 번호 칸·보상 안내는 내리고 스토어 단추만 — 광고로 온 사람이 처음 보는 게 번호 칸이면 안 됨 */
-        .launched .prereg, .launched .or-store, .launched .reward-note { display: none; }
-        /* 12-12 대표 "이미 들어온 사람들도 1.1 나올 때는 지급": 출시 뒤에도 선물(간식·보석·오크나무 축제)과 스킨 소개는 보임 */
-        .launched .reward-box .stores { margin: 6px 0 4px; }
-        .launched .reward-box .store img { height: 56px; }
+        .reward-box .stores { margin: 6px 0 4px; }
+        .reward-box .store img { height: 56px; }
 
         /* ---------- 게임 소개 ---------- */
         .about { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
@@ -277,7 +243,7 @@
         footer .links { margin-bottom: 12px; }
         footer .links a { color: #fff; font-weight: 700; margin-right: 16px; text-decoration: none; }
         footer .copy { margin-top: 10px; color: #b99a80; }
-        footer .nw, .launch-day .nw { white-space: nowrap; }
+        footer .nw { white-space: nowrap; }
 
         /* ---------- 아래 고정 단추 (폰) ---------- */
         .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 247, 232, 0.95); box-shadow: 0 -4px 16px rgba(94, 54, 24, 0.12); display: none; }
@@ -335,13 +301,13 @@
         <div class="wrap">
             <a class="logo" href="#top" aria-label="카파우 처음으로"><img src="img/logo.webp" width="900" height="243" alt="KaPaw"></a>
             <nav class="nav" data-nav>
-                <a href="#reward">사전등록</a>
+                <a href="#reward">다운로드</a>
                 <a href="#about">게임 소개</a>
                 <a href="#characters">캐릭터</a>
                 <a href="#modes">게임 모드</a>
                 <a href="#decor">스킨</a>
             </nav>
-            <a class="btn cta" href="#reward">사전등록하기</a>
+            <a class="btn cta" href="#reward">다운로드</a>
             <button class="menu-btn" type="button" aria-label="메뉴 열기" data-menu><span></span><span></span><span></span></button>
         </div>
     </header>
@@ -353,12 +319,9 @@
                 <source media="(max-width: 859px)" srcset="img/hero_m.webp" width="900" height="604">
                 <img class="hero-img" src="img/hero.webp" width="2868" height="1194" alt="카파우: 꽃밭에 모인 동물 친구 다섯 마리">
             </picture>
-            <!-- 게임 영상: 들어오자마자 소리 없이 재생 (2026-11-15 대표: "영상이 맨 밑에 있는데 바로 보여야"). 소리는 단추로.
-                 2026-11-15: 사전등록 광고 가로판 68초(KaPaw 저장소 Marketing/AdVideo/kapaw_prereg_ad_C가로_20261115-0317.mp4를 720p로, 12.9MB) —
-                 캐릭터 5명 풀콤보 → 퍼즐 → 3:3 → 사전등록 혜택. 예전: 날짜 없는 스토어 영상 27초(media/kapaw_play.mp4) -->
+            <!-- 게임 영상: 들어오자마자 소리 없이 재생 (2026-11-15 대표: "영상이 맨 밑에 있는데 바로 보여야"). 소리는 단추로. 스토어 영상 27초(media/kapaw_play.mp4) -->
             <div class="hero-stage">
             <div class="hero-video" id="trailer">
-                <!-- 2026-11-26 출시 뒤: 사전등록 영상('11월 26일 출시'·'사전등록 시 보석 300개' 띠가 박힘) → 날짜 없는 스토어 영상 27초 -->
                 <video data-inline src="media/kapaw_play.mp4" poster="media/kapaw_play_poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="카파우 게임 영상"></video>
                 <button class="sound-btn" type="button" data-sound><i></i><span>소리 켜기</span></button>
             </div>
@@ -366,47 +329,30 @@
                 <h1>귀여움은 기본,<br>승부는 진지하게</h1>
                 <p class="lead">동물 친구들과 펼치는 3:3 실시간 퍼즐 대전</p>
                 <div class="row">
-                    <a class="btn big" href="#reward">사전등록하기</a>
+                    <a class="btn big" href="#reward">지금 다운로드</a>
                     <button class="play-btn" type="button" data-video><i></i>트레일러</button>
                 </div>
-                <p class="period" data-period></p>
+                <p class="period">Google Play · App Store 무료 다운로드</p>
             </div>
             </div>
             <span class="scroll-hint" aria-hidden="true"></span>
         </div>
 
-        <!-- 사전등록 보상 -->
+        <!-- 출시 선물 -->
         <section id="reward">
             <div class="wrap">
                 <div class="sec-head reveal">
-                    <span class="tag">EVENT</span>
-                    <h2>사전등록 보상</h2>
-                    <p>출시 후 접속하면 우편함으로 지급됩니다.</p>
+                    <span class="tag">GIFT</span>
+                    <h2>지금 시작하면</h2>
+                    <p>게임을 시작한 모든 분께 드립니다.</p>
                 </div>
                 <div class="reward-box reveal">
                     <div class="reward-items" data-rewards></div>
-                    <form class="prereg" data-prereg novalidate>
-                        <div class="prereg-row">
-                            <input type="tel" name="phone" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="휴대폰 번호 입력" aria-label="휴대폰 번호">
-                            <button class="btn" type="submit">사전등록</button>
-                        </div>
-                        <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-                        <div class="agree">
-                            <label class="all"><input type="checkbox" data-all>모두 동의합니다</label>
-                            <label><input type="checkbox" name="privacy"><span><span class="req">[필수]</span> 개인정보 수집·이용 동의</span><button class="more" type="button" data-more="d-privacy">보기</button></label>
-                            <div class="detail" id="d-privacy"><b>수집 항목</b> 휴대폰 번호<br><b>목적</b> 카파우 출시 알림과 사전등록 보상 안내 문자 발송<br><b>보유 기간</b> 출시 알림 발송 후 30일 이내 파기<br>동의를 거부할 수 있으며, 거부하면 문자 사전등록을 할 수 없습니다. <a href="privacy.html#prereg" target="_blank">개인정보처리방침</a></div>
-                            <label><input type="checkbox" name="sms"><span><span class="req">[필수]</span> 광고성 정보 문자 수신 동의</span><button class="more" type="button" data-more="d-sms">보기</button></label>
-                            <div class="detail" id="d-sms">카파우 출시 소식과 사전등록 보상 안내를 문자로 받습니다. 문자에 적힌 무료 수신거부 번호나 고객 지원 이메일(admin@oneintl2025.com)로 언제든지 철회할 수 있습니다.</div>
-                            <label><input type="checkbox" name="age14"><span><span class="req">[필수]</span> 만 14세 이상입니다</span></label>
-                        </div>
-                        <p class="prereg-msg" data-msg role="status"></p>
-                    </form>
-                    <p class="or-store">출시 날 설치 링크를 문자로 보내 드립니다</p>
                     <div class="stores" data-stores></div>
-                    <p class="reward-note">※ 지급 기간과 세부 내용은 출시 공지에서 안내합니다.</p>
+                    <p class="reward-note">※ 오크나무 축제 세트는 2027년 2월 10일까지 처음 접속한 분께 드립니다. 보석과 간식은 게임 우편함으로 보내 드립니다.</p>
                 </div>
                 <div class="set-show reveal">
-                    <h3>사전등록 한정 스킨 <span>「오크나무 축제」</span></h3>
+                    <h3>출시 기념 스킨 <span>「오크나무 축제」</span></h3>
                     <p>밤하늘을 수놓는 폭죽과 떠오르는 풍선. 로비, 대전 화면, 음악, 효과까지 모두 바뀝니다.</p>
                     <div class="set-shots">
                         <figure><video src="media/party_lobby.mp4" poster="media/party_lobby_poster.jpg" width="1280" height="720" muted autoplay loop playsinline preload="metadata" aria-label="오크나무 축제 로비: 맥스 뒤로 폭죽이 터지는 모습"></video></figure>
@@ -500,8 +446,8 @@
                 <div class="final-box reveal">
                     <img class="peek l" src="img/char_fox.webp" alt="" loading="lazy">
                     <img class="peek r" src="img/char_penguin.webp" alt="" loading="lazy">
-                    <h2>지금 사전등록하세요</h2>
-                    <p>출시 소식과 사전등록 보상을 가장 먼저 받아보세요.</p>
+                    <h2>지금 다운로드</h2>
+                    <p>Google Play · App Store 무료 다운로드</p>
                     <div class="stores" data-stores></div>
                 </div>
             </div>
@@ -522,7 +468,7 @@
         </div>
     </footer>
 
-    <div class="sticky-cta"><a class="btn" href="#reward">사전등록하기</a></div>
+    <div class="sticky-cta"><a class="btn" href="#reward">지금 다운로드</a></div>
 
 
     <script>
@@ -530,34 +476,22 @@
         var CONFIG = {
             playUrl: 'https://play.google.com/store/apps/details?id=com.one.kapaw',
             appStoreUrl: 'https://apps.apple.com/kr/app/id6821535063', // 출시 전에는 단추가 안 보이므로 미리 넣어 둠
-            // 휴대폰 번호 사전등록 서버 함수 (Firebase/functions/preregister.js). 이 PC에서 띄운 시험 페이지는 개발 서버로
-            preregisterUrl: /^(127\.0\.0\.1|localhost)$/.test(location.hostname)
-                ? 'https://asia-northeast3-kapaw-dev.cloudfunctions.net/preregisterPhone'
-                : 'https://asia-northeast3-kapaw-prod.cloudfunctions.net/preregisterPhone',                       // 승인되면 주소를 넣음 (비어 있으면 "출시 예정"으로 흐리게)
-            // 출시 날짜·시각은 launchAt 한 곳에만 (화면의 'N월 N일 출시'·D-day가 모두 여기서 나옴)
-            // 출시 전에는 스토어 단추 대신 D-day (2026-11-13: 플레이 페이지는 출시 전 일반 사용자에게 404, 흐린 단추는 사기처럼 보임).
-            // launchAt(한국 시각)이 지나면 저절로 스토어 단추로 바뀜. 공개가 늦어지면 launchAt을 미루고, 일찍 열면 launched: true
-            launchAt: '2026-11-26T10:00:00+09:00',
-            launched: false,
-            // 선물 (12-12 대표: 간식(호감도 2단계까지) + 보석 + 오크나무 축제, 한·일 같음 — 1.1 업데이트 뒤 새로 온 사람·이미 있는 사람 모두 우편)
-            //   간식 10개 = 호감도 100(2단계) ÷ 간식 1개 10. 옛 사전등록 보상(보석 300 + 오크나무 축제)은 문자 코드로 따로 받은 사람도 이 선물은 또 받음
+            // 선물 (12-29 대표: 오크나무 축제는 1.1 앱을 처음 켜는 모든 사람에게 바로, 보석 300·간식 10은 1.1 전원 우편 — 한·일 같음)
+            //   간식 10개 = 호감도 100(2단계) ÷ 간식 1개 10
             rewards: [
-                { img: 'img/snack.webp', name: '간식 10개', sub: '호감도 2단계까지' },
-                { img: 'img/gem_pouch.webp', name: '보석 300개', sub: '선물' },
-                { img: 'img/reward_party.webp', name: '오크나무 축제 세트', sub: '한정 스킨' }
+                { img: 'img/snack.webp', name: '간식 10개', sub: '우편함으로 지급' },
+                { img: 'img/gem_pouch.webp', name: '보석 300개', sub: '우편함으로 지급' },
+                { img: 'img/reward_party.webp', name: '오크나무 축제 세트', sub: '첫 접속 시 바로 지급' }
             ],
-            // 방문 분석 (2026-11-15 대표: 폰/PC·유입 경로를 알고 광고별 사전등록을 비교). 비어 있으면 그 도구는 안 불러옴.
-            //   gaId = Google Analytics 측정 ID (G-로 시작, kapaw-prod 웹 앱) — 사전등록 완료 'preregister_phone'을 주요 이벤트로 → Google Ads 전환으로 가져옴
-            //   metaPixelId = Meta 픽셀 ID (숫자) — 사전등록 완료 때 'Lead' → 인스타 광고가 사전등록할 사람을 찾음
+            // 방문 분석 (2026-11-15 대표: 폰/PC·유입 경로를 알고 광고별 방문·스토어 이동을 비교). 비어 있으면 그 도구는 안 불러옴.
+            //   gaId = Google Analytics 측정 ID (G-로 시작, kapaw-prod 웹 앱) — 스토어 이동 'store_click'을 주요 이벤트로
+            //   metaPixelId = Meta 픽셀 ID (숫자) — 스토어로 간 사람을 'Lead'로 → 메타 광고가 스토어로 갈 사람을 찾음
             //   이 PC(127.0.0.1)에서 띄운 시험 페이지는 기록하지 않음. 처리방침 제9조와 같이 고칠 것
-            gaId: 'G-CG9Z8ZSGQG',   // kapaw-prod 웹 앱 'KaPaw Prereg Web' (2026-11-15 만듦)
-            //   adsId·adsSendTo = Google Ads 전환 태그 (2026-11-16): GA4를 거치면 늦고 일부가 빠져서, 메타 픽셀처럼 등록 완료를 구글 애즈로 바로 보냄
-            adsId: 'AW-18417754904',
-            adsSendTo: 'AW-18417754904/baGgCKiloLkdEJjGos5E',   // 전환 '사전등록 (홈페이지 태그)'
+            gaId: 'G-CG9Z8ZSGQG',   // kapaw-prod 웹 앱 'KaPaw Prereg Web' (2026-11-15 만듦)\n            //   adsId = Google Ads 태그 (2026-11-16): 광고 성과 측정만 (전환은 GA4 store_click을 가져옴)\n\1
             metaPixelId: '1479961564058164'
         };
 
-        // 유입 꼬리표: 광고 링크의 utm_* 만 기억 (구글·메타가 붙이는 긴 클릭 번호 gclid·fbclid는 사전등록 기록에 안 남김).
+        // 유입 꼬리표: 광고 링크의 utm_* 만 기억 (구글·메타가 붙이는 긴 클릭 번호 gclid·fbclid는 기록에 안 남김).
         //   새로 고침해도 남게 이 탭 동안 sessionStorage에. 짧은 주소 /kapaw/ig·/kapaw/yt 도 여기로 꼬리표를 붙여 넘어옴
         var LANDING_HREF = location.href;
         var UTM = (function () {
@@ -574,18 +508,7 @@
         var TRACK = !/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
         function track(gaEvent, metaEvent) {
             if (window.gtag && gaEvent) gtag('event', gaEvent);
-            if (window.gtag && gaEvent === 'preregister_phone' && CONFIG.adsSendTo) gtag('event', 'conversion', { send_to: CONFIG.adsSendTo, value: 1.0, currency: 'KRW' });
             if (window.fbq && metaEvent) fbq('track', metaEvent);
-        }
-        // 등록 단계 기록 (2026-11-17 대표: 광고로 들어온 사람의 약 87%가 등록 없이 나감 → 어느 단계에서 나가는지 보려고).
-        //   GA4에만 보냄 (번호 등 개인 정보는 안 보냄, 광고 전환에도 안 씀). 한 번 방문에 단계마다 한 번만.
-        //   prereg_cta_click → prereg_form_seen → prereg_phone_start → prereg_phone_valid → prereg_consent_all → prereg_submit → preregister_phone(완료)
-        //   막힘: prereg_blocked {reason: bad_phone | no_consent}, 실패: prereg_error {reason: 서버 문구 앞 20자 | network}, 이미 등록: prereg_already
-        var stepDone = {};
-        function step(name, params) {
-            if (stepDone[name] && !params) return;
-            stepDone[name] = true;
-            if (window.gtag) gtag('event', name, params || {});
         }
         if (TRACK && CONFIG.gaId) {
             window.dataLayer = window.dataLayer || [];
@@ -633,7 +556,7 @@
         ];
 
         var MODES = [
-            { name: '실시간 대전', img: 'img/mode_battle.webp', title: '3:3 실시간 대전', desc: '캐릭터 3명으로 팀을 짜서 상대 팀과 실시간으로 겨룹니다. 친구와는 1:1로 대전할 수 있습니다.' },
+            { name: '실시간 대전', img: 'img/mode_battle.webp', title: '3:3 실시간 대전', desc: '캐릭터 셋으로 팀을 짜서 상대 팀과 실시간으로 겨룹니다. 친구와는 1:1로 대전할 수 있습니다.' },
             { name: '모험', img: 'img/mode_map.webp', title: '모험 100 스테이지', desc: '당근밭부터 하늘 궁전까지 100개 스테이지. 쉬움·보통·어려움 세 난이도에, 지역마다 새로운 장치와 보스가 등장합니다.' },
             { name: '퍼즐', img: 'img/mode_puzzle.webp', title: '퍼즐', desc: '정해진 턴 안에 목표를 달성하는 180개의 퍼즐. 오늘의 퍼즐은 매일 바뀝니다.' }
             // 도전 탑은 게임에서 닫힘·준비 중(1.1.0 TowerScreen.Closed) → 빼 둠 (12-11 대표 "폐기하거나 멈춰있는 것들은 같이 바꿔")
@@ -647,8 +570,8 @@
 
         function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-        // 스토어로 가는 누름 기록 (2026-11-26 대표 "메타 진행해봐" — 출시 뒤에는 사전등록이 없으니 '스토어로 간 사람'을 광고가 배움).
-        //   GA4 store_click {store: play|apple, place: 누른 곳}, 메타 픽셀은 사전등록 때 학습한 'Lead'를 그대로 씀 (content_name=store_click).
+        // 스토어로 가는 누름 기록 (2026-11-26 대표 "메타 진행해봐" — '스토어로 간 사람'을 광고가 배움).
+        //   GA4 store_click {store: play|apple, place: 누른 곳}, 메타 픽셀은 'Lead' (content_name=store_click).
         //   한 방문에 한 번만 (여러 번 눌러도 1명)
         var storeTracked = false;
         function trackStore(store, place) {
@@ -668,49 +591,10 @@
             if (note) a.appendChild(el('span', 'note', note));
             return a;
         }
-
-        // 출시 전: 스토어 단추 대신 D-day와 출시일 (CONFIG.launchAt이 지나면 저절로 스토어 단추)
-        // launchAt → 한국 날짜 'N월 N일', 남은 날 (한국 날짜 기준)
-        var launchMs = new Date(CONFIG.launchAt).getTime();
-        function seoulDay(ms) { var k = new Date(ms + 9 * 3600000); return { y: k.getUTCFullYear(), m: k.getUTCMonth() + 1, d: k.getUTCDate(), n: Math.floor((ms + 9 * 3600000) / 86400000) }; }
-        var launchDayKr = seoulDay(launchMs);
-        var launchLabel = launchDayKr.m + '월 ' + launchDayKr.d + '일 출시';
-        function launchDay() {
-            var d = el('div', 'launch-day');
-            var left = launchDayKr.n - seoulDay(Date.now()).n;
-            d.appendChild(el('b', null, left > 0 ? 'D-' + left : 'D-DAY'));
-            var t = el('span'); t.innerHTML = launchLabel + '<br><span class="nw">Google Play · App Store</span>'; d.appendChild(t);
-            return d;
-        }
-        var launched = CONFIG.launched || Date.now() >= launchMs;
         document.querySelectorAll('[data-stores]').forEach(function (box) {
-            if (!launched) {
-                box.appendChild(launchDay());
-                if (box.closest('.final-box')) { var c = el('a', 'btn big launch-cta', '사전등록하기'); c.href = '#reward'; box.parentNode.appendChild(c); }
-                return;
-            }
             box.appendChild(storeButton(playLink(), 'img/google_play_en.png', 'GET IT ON Google Play'));
-            box.appendChild(CONFIG.appStoreUrl
-                ? storeButton(CONFIG.appStoreUrl, 'img/app_store_en.svg', 'Download on the App Store')
-                : storeButton('', 'img/app_store_en.svg', 'App Store 출시 예정', launchLabel));
+            box.appendChild(storeButton(CONFIG.appStoreUrl, 'img/app_store_en.svg', 'Download on the App Store'));
         });
-        document.querySelector('[data-period]').textContent = launched ? 'Google Play · App Store 무료 다운로드' : launchLabel + ' · 사전등록 진행 중';
-        // 출시 뒤 화면 (2026-11-26): 사전등록 단추·문구 → 다운로드. 번호 칸·보상 안내는 CSS(.launched)로 숨김
-        if (launched) {
-            document.documentElement.classList.add('launched');
-            document.querySelector('.nav a[href="#reward"]').textContent = '다운로드';
-            document.querySelector('.header .cta').textContent = '다운로드';
-            document.querySelector('.hero .btn.big').textContent = '지금 다운로드';
-            document.querySelector('.sticky-cta .btn').textContent = '지금 다운로드';
-            var rHead = document.querySelector('#reward .sec-head');
-            rHead.querySelector('.tag').textContent = 'GIFT';
-            rHead.querySelector('h2').textContent = '지금 시작하면';
-            rHead.querySelector('p').textContent = '게임 우편함으로 받을 수 있어요. Google Play · App Store 무료 다운로드';
-            document.querySelector('.set-show h3').innerHTML = '선물 스킨 <span>「오크나무 축제」</span>';
-            var fin = document.querySelector('.final-box');
-            fin.querySelector('h2').textContent = '지금 다운로드';
-            fin.querySelector('p').textContent = 'Google Play · App Store 무료 다운로드';
-        }
         // 폰이면 그 폰의 스토어로 바로, PC면 스토어 단추 칸으로 (kapaw/go/go.js와 같은 판별)
         function deviceStore() {
             var ua = navigator.userAgent;
@@ -718,57 +602,6 @@
             if (/Android/.test(ua)) return 'play';
             return '';
         }
-
-        // 휴대폰 번호 사전등록
-        (function () {
-            var form = document.querySelector('[data-prereg]'), msg = form.querySelector('[data-msg]');
-            var phone = form.elements.phone, button = form.querySelector('button[type=submit]');
-            var boxes = ['privacy', 'sms', 'age14'].map(function (n) { return form.elements[n]; });
-            var all = form.querySelector('[data-all]');
-            all.addEventListener('change', function () { boxes.forEach(function (b) { b.checked = all.checked; }); if (all.checked) step('prereg_consent_all'); });
-            boxes.forEach(function (b) { b.addEventListener('change', function () { all.checked = boxes.every(function (x) { return x.checked; }); if (all.checked) step('prereg_consent_all'); }); });
-            new IntersectionObserver(function (es) {
-                es.forEach(function (e) { if (e.isIntersecting) step('prereg_form_seen'); });
-            }, { threshold: 0.3 }).observe(form);
-            form.querySelectorAll('[data-more]').forEach(function (b) {
-                b.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    var d = document.getElementById(b.dataset.more), open = d.classList.toggle('open');
-                    b.textContent = open ? '닫기' : '보기';
-                });
-            });
-            // 입력하면서 010-1234-5678 모양으로
-            phone.addEventListener('input', function () {
-                var d = phone.value.replace(/\D/g, '').slice(0, 11);
-                phone.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
-                if (d.length) step('prereg_phone_start');
-                if (/^010\d{8}$|^01[16789]\d{7,8}$/.test(d)) step('prereg_phone_valid');
-            });
-            function say(text, kind) { msg.textContent = text; msg.className = 'prereg-msg ' + (kind || ''); }
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                var digits = phone.value.replace(/\D/g, '');
-                if (!/^010\d{8}$|^01[16789]\d{7,8}$/.test(digits)) { step('prereg_blocked', { reason: 'bad_phone' }); say('휴대폰 번호를 확인해 주세요.', 'err'); phone.focus(); return; }
-                if (!boxes.every(function (b) { return b.checked; })) { step('prereg_blocked', { reason: 'no_consent' }); say('필수 항목에 모두 동의해 주세요.', 'err'); return; }
-                step('prereg_submit');
-                button.disabled = true;
-                say('등록 중입니다…');
-                fetch(CONFIG.preregisterUrl, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ phone: digits, privacy: true, sms: true, age14: true, website: form.elements.website.value, source: UTM })
-                }).then(function (r) {
-                    return r.json().then(function (j) { return { ok: r.ok, body: j }; });
-                }).then(function (r) {
-                    if (!r.ok) throw new Error(r.body.error || '');
-                    say(r.body.status === 'already' ? '이미 사전등록된 번호입니다.' : '사전등록이 완료되었습니다. 출시되면 문자로 알려 드립니다.', 'ok');
-                    if (r.body.status === 'ok') { phone.value = ''; track('preregister_phone', 'Lead'); }
-                    else step('prereg_already');
-                }).catch(function (err) {
-                    step('prereg_error', { reason: err.message ? err.message.slice(0, 20) : 'network' });
-                    say(err.message || '연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.', 'err');
-                }).then(function () { button.disabled = false; });
-            });
-        })();
 
         var rewards = document.querySelector('[data-rewards]');
         CONFIG.rewards.forEach(function (r) {
@@ -833,56 +666,28 @@
             es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
         }, { rootMargin: '-45% 0px -50% 0px' });
         document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
-
-        // 사전등록으로 바로 가기 (2026-11-16 — 광고 172클릭에 등록 0: '사전등록하기'가 보상 칸 위쪽까지만 내려가 번호 칸이 아래 고정 단추에 가려졌음)
-        //   1) 광고로 들어온 사람(utm_medium=paid)은 사전등록 칸을 첫 화면 바로 아래(로고 줄 다음)로 올리고 번호 칸을 보상 그림보다 먼저 — 광고 영상은 이미 보고 왔으니 다시 안 보여 줌
-        //   2) 어느 '사전등록하기'를 눌러도 번호 칸이 화면 가운데 오게 내리고 입력칸에 커서
-        //   3) 번호 칸이 화면에 보이는 동안 아래 고정 단추는 숨김 (가리지 않게)
-        var joinForm = document.querySelector('[data-prereg]');
+        // '다운로드' 단추: 폰은 바로 그 폰의 스토어로 (기록이 나갈 틈 0.3초), PC는 스토어 단추 칸으로
         var rewardSec = document.getElementById('reward');
-        if (!launched && /(^|&)utm_medium=paid(&|$)/.test(UTM)) {
-            var hero = document.getElementById('top');
-            hero.parentNode.insertBefore(rewardSec, hero);
-            var box = rewardSec.querySelector('.reward-box');
-            box.insertBefore(joinForm, box.firstChild);
-            rewardSec.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
-            rewardSec.querySelector('.sec-head p').textContent = '번호만 남기면 출시 날 문자로 알려 드려요. 보석 300개 + 오크나무 축제 세트!';
-            document.body.classList.add('from-ad');
-        }
         document.querySelectorAll('a[href="#reward"]').forEach(function (a) {
             a.addEventListener('click', function (ev) {
                 ev.preventDefault();
-                if (launched) {
-                    // 출시 뒤 '다운로드' 단추: 폰은 바로 스토어로 (기록이 나갈 틈 0.3초), PC는 스토어 단추 칸으로
-                    var place = a.closest('.hero') ? 'hero' : a.closest('.sticky-cta') ? 'sticky' : a.closest('.nav') ? 'menu' : 'header';
-                    var s = deviceStore();
-                    if (s) {
-                        trackStore(s, place);
-                        var to = s === 'apple' ? CONFIG.appStoreUrl : playLink();
-                        setTimeout(function () { location.href = to; }, 300);
-                        return;
-                    }
-                    if (window.gtag) gtag('event', 'download_cta_click', { place: place });
-                    rewardSec.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
-                    rewardSec.querySelector('.stores').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                var place = a.closest('.hero') ? 'hero' : a.closest('.sticky-cta') ? 'sticky' : a.closest('.nav') ? 'menu' : 'header';
+                var s = deviceStore();
+                if (s) {
+                    trackStore(s, place);
+                    var to = s === 'apple' ? CONFIG.appStoreUrl : playLink();
+                    setTimeout(function () { location.href = to; }, 300);
                     return;
                 }
-                step('prereg_cta_click');
+                if (window.gtag) gtag('event', 'download_cta_click', { place: place });
                 rewardSec.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
-                joinForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                var phoneInput = joinForm.querySelector('input[type=tel]');
-                setTimeout(function () {
-                    // 부드러운 스크롤이 안 움직이는 브라우저(절전·일부 인앱 브라우저)면 바로 이동
-                    var r = phoneInput.getBoundingClientRect();
-                    if (r.top < 0 || r.bottom > window.innerHeight) joinForm.scrollIntoView({ behavior: 'instant', block: 'center' });
-                    try { phoneInput.focus({ preventScroll: true }); } catch (e) { phoneInput.focus(); }
-                }, 700);
+                rewardSec.querySelector('.stores').scrollIntoView({ behavior: 'smooth', block: 'center' });
             });
         });
         var stickyCta = document.querySelector('.sticky-cta');
         new IntersectionObserver(function (es) {
             es.forEach(function (e) { stickyCta.style.visibility = e.isIntersecting ? 'hidden' : ''; });
-        }, { threshold: 0.2 }).observe(launched ? rewardSec.querySelector('.stores') : joinForm);
+        }, { threshold: 0.2 }).observe(rewardSec.querySelector('.stores'));
 
         // 나타나며 올라오기
         var rv = new IntersectionObserver(function (es) {
