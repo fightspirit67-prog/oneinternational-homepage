@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- GitHub Pages는 도메인 뒤 경로의 대소문자를 가림(/Kapaw/ ≠ /kapaw/). 없는 주소로 오면 이 파일이 뜨므로,
+         대문자가 섞인 경로는 소문자 경로로 바로 넘긴다 (2026-12-29 대표 "kapaw는 되도 Kapaw는 안 됨"). 소문자로도 없으면 아래 안내. -->
+    <script>
+        (function () {
+            var p = location.pathname, q = location.pathname.toLowerCase();
+            if (p !== q) location.replace(q + location.search + location.hash);
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>페이지를 찾을 수 없어요 · 원인터네셔널</title>
+    <link rel="icon" href="/kapaw/img/icon.png">
+    <style>
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fff7ea; color: #5a3a1a; font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; text-align: center; }
+        .box { padding: 40px 24px; }
+        h1 { font-size: 28px; margin: 0 0 12px; }
+        p { margin: 0 0 24px; color: #8a6a4a; }
+        a { display: inline-block; margin: 6px; padding: 12px 22px; border-radius: 999px; background: #ff9a3c; color: #fff; text-decoration: none; font-weight: 700; }
+        a.sub { background: #fff; color: #5a3a1a; border: 2px solid #f0c890; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>페이지를 찾을 수 없어요</h1>
+        <p>주소가 바뀌었거나 잘못 적혔을 수 있어요.</p>
+        <a href="/kapaw/">카파우 다운로드</a>
+        <a class="sub" href="/kapaw/ja/">カパウ（日本語）</a>
+        <a class="sub" href="/">원인터네셔널 홈</a>
+    </div>
+</body>
+</html>
